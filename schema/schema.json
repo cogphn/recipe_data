@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/recipe.v1.2.json",
+  "title": "Recipe",
+  "type": "object",
+  "required": ["id", "title", "yield", "timing", "ingredients", "steps"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "version": { "type": "string", "default": "1.2.0" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "author": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "cuisines": { "type": "array", "items": { "type": "string" } },
+        "courses": { "type": "array", "items": { "type": "string" } },
+        "dietary_tags": { "type": "array", "items": { "type": "string" } },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] }
+      },
+      "additionalProperties": false
+    },
+    "yield": {
+      "type": "object",
+      "required": ["quantity", "unit"],
+      "properties": {
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "examples": ["servings", "loaves", "doubles", "grams"] },
+        "serving_weight_grams": { "type": "number", "minimum": 0 },
+        "scalable": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "required": ["total_duration"],
+      "properties": {
+        "lead_time_duration": {
+          "type": "string",
+          "description": "Passive advance time such as overnight soaking, brining, or chilling.",
+          "examples": ["PT12H"]
+        },
+        "prep_duration": { "type": "string", "examples": ["PT20M"] },
+        "cook_duration": { "type": "string", "examples": ["PT45M"] },
+        "rest_duration": { "type": "string", "examples": ["PT10M"] },
+        "total_duration": { "type": "string", "examples": ["PT1H15M"] },
+        "active_minutes": { "type": "number", "minimum": 0 },
+        "passive_minutes": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string", "enum": ["vessel", "heat_source", "tool", "appliance"] },
+          "capacity_ml": { "type": "number", "minimum": 0 },
+          "optional": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "raw_text"],
+        "properties": {
+          "id": { "type": "string" },
+          "canonical_id": { "type": "string", "description": "Catalog/ontology ID for nutrition & substitution lookup" },
+          "name": { "type": "string" },
+          "raw_text": { "type": "string" },
+          "quantity": {
+            "type": "object",
+            "properties": {
+              "value": { "type": ["number", "null"] },
+              "min_value": { "type": ["number", "null"] },
+              "max_value": { "type": ["number", "null"] },
+              "unit": { "type": ["string", "null"], "examples": ["g", "ml", "tbsp", "tsp", "clove", "unit"] },
+              "unit_system": { "type": "string", "enum": ["metric", "imperial", "count", "custom"] }
+            },
+            "additionalProperties": false
+          },
+          "preparation": { "type": "array", "items": { "type": "string" }, "examples": [["finely diced", "rinsed"]] },
+          "state": { "type": "string", "examples": ["chilled", "room_temperature", "melted"] },
+          "optional": { "type": "boolean", "default": false },
+          "scaling_policy": {
+            "type": "string",
+            "enum": ["linear", "sublinear", "discrete_round", "fixed", "to_taste"],
+            "default": "linear"
+          },
+          "substitutions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ingredient_ref", "ratio"],
+              "properties": {
+                "ingredient_ref": { "type": "string" },
+                "ratio": { "type": "number", "exclusiveMinimum": 0 },
+                "notes": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sub_recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "recipe_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "recipe_id": { "type": "string" },
+          "scale_factor": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+          "required_before_step_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "combinations": {
+      "type": "array",
+      "description": "Explicitly captures when, where, and how ingredients/intermediates join.",
+      "items": {
+        "type": "object",
+        "required": ["id", "step_id", "target_equipment_id", "method", "inputs"],
+        "properties": {
+          "id": { "type": "string" },
+          "step_id": { "type": "string" },
+          "timing_relation": {
+            "type": "string",
+            "enum": ["at_start", "during", "at_end", "staged"],
+            "default": "at_start"
+          },
+          "offset_seconds": { "type": "integer", "minimum": 0 },
+          "target_equipment_id": { "type": "string" },
+          "method": {
+            "type": "string",
+            "enum": [
+              "fold",
+              "whisk",
+              "stir",
+              "cream",
+              "blend",
+              "saute",
+              "shallow_fry",
+              "deep_fry",
+              "simmer",
+              "boil",
+              "steam",
+              "bake",
+              "deglaze",
+              "emulsify",
+              "marinate",
+              "soak",
+              "layer",
+              "top",
+              "knead",
+              "steep",
+              "pour",
+              "toss"
+            ]
+          },
+          "medium": {
+            "type": "object",
+            "description": "Optional thermal or liquid bath metadata (e.g., frying oil, poaching broth).",
+            "properties": {
+              "type": { "type": "string", "examples": ["oil", "water", "broth", "brine"] },
+              "temperature": {
+                "type": "object",
+                "properties": {
+                  "value": { "type": "number" },
+                  "unit": { "type": "string", "enum": ["C", "F"] },
+                  "heat_level": { "type": "string", "enum": ["low", "medium_low", "medium", "medium_high", "high"] }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "addition_style": {
+            "type": "string",
+            "enum": ["all_at_once", "in_batches", "slow_stream", "gradual_dusting"]
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["ref_type", "ref_id"],
+              "properties": {
+                "ref_type": { "type": "string", "enum": ["ingredient", "combination_output", "sub_recipe"] },
+                "ref_id": { "type": "string" },
+                "portion_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 1,
+                  "description": "Fraction of the referenced ingredient/output used in this stage. Omit if using quantity_override."
+                },
+                "quantity_override": {
+                  "type": "object",
+                  "description": "Explicit stage amount (e.g., 0.5 tsp or 'to taste') when a fraction is awkward.",
+                  "properties": {
+                    "value": { "type": ["number", "null"] },
+                    "unit": { "type": ["string", "null"] },
+                    "to_taste": { "type": "boolean", "default": false }
+                  },
+                  "additionalProperties": false
+                },
+                "note": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "output_label": { "type": "string", "examples": ["roux", "pan sauce", "batter", "fried bara"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "instruction"],
+        "properties": {
+          "id": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1 },
+          "phase": {
+            "type": "string",
+            "enum": ["mise_en_place", "prep", "cook", "finish", "rest", "plate"]
+          },
+          "parallel_group": { "type": ["string", "null"] },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "instruction": { "type": "string" },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["verb"],
+              "properties": {
+                "verb": { "type": "string" },
+                "equipment_id": { "type": "string" },
+                "temperature": {
+                  "type": "object",
+                  "properties": {
+                    "value": { "type": "number" },
+                    "unit": { "type": "string", "enum": ["C", "F"] },
+                    "heat_level": { "type": "string", "enum": ["low", "medium_low", "medium", "medium_high", "high"] }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "duration": {
+            "type": "object",
+            "properties": {
+              "min_seconds": { "type": "integer", "minimum": 0 },
+              "max_seconds": { "type": "integer", "minimum": 0 },
+              "mode": { "type": "string", "enum": ["active", "passive", "attended_interval"] },
+              "timer_label": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "sensory_cues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["sense", "description"],
+              "properties": {
+                "sense": { "type": "string", "enum": ["visual", "aroma", "sound", "texture", "temperature"] },
+                "description": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

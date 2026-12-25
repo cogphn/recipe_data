@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Viewer</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0e1428; --panel:#121a33; --panel2:#182241; --border:#273454;
+    --text:#e7edf8; --muted:#94a3b8; --dim:#64748b;
+    --accent:#f59e0b; --rose:#fb7185; --sky:#38bdf8; --green:#34d399; --purple:#c084fc;
+    --radius:12px;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans); color:var(--text); background:var(--bg);
+    background-image:
+      radial-gradient(900px 500px at 10% -5%, rgba(245,158,11,.10), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(56,189,248,.09), transparent 60%);
+    background-attachment:fixed;
+    line-height:1.5; font-size:15px;
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:12px;
+    padding:12px 22px; background:rgba(11,16,32,.82); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; font-size:16px}
+  .brandMark{font-size:20px}
+  .spacer{flex:1}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px;
+    background:linear-gradient(180deg,#fbbf24,#f59e0b); color:#1b1300; font-weight:650; font-size:13.5px;
+    cursor:pointer; border:1px solid rgba(255,255,255,.12); user-select:none;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--border); font-weight:500}
+  .btn.ghost:hover{background:var(--panel2)}
+  .selectWrap select{
+    background:var(--panel); color:var(--text); border:1px solid var(--border);
+    border-radius:9px; padding:8px 12px; font:inherit; font-size:13.5px; max-width:340px;
+  }
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); z-index:60;
+    background:#1d2745; border:1px solid var(--border); color:var(--text);
+    padding:10px 18px; border-radius:10px; font-size:13.5px; box-shadow:0 10px 30px rgba(0,0,0,.45);
+    opacity:0; pointer-events:none; transition:all .25s ease;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .toast.err{border-color:#7f1d1d; background:#2a1418}
+  /* ---------- drop overlay ---------- */
+  #dropOverlay{
+    position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center;
+    background:rgba(8,12,26,.82); backdrop-filter:blur(4px);
+  }
+  #dropOverlay.on{display:flex}
+  .dropInner{
+    border:2px dashed var(--accent); border-radius:18px; padding:46px 70px; font-size:20px; font-weight:600;
+    color:#fde68a; background:rgba(245,158,11,.08);
+  }
+  /* ---------- layout ---------- */
+  main{max-width:1240px; margin:0 auto; padding:26px 22px 40px}
+  .foot{max-width:1240px; margin:0 auto; padding:0 22px 34px; color:var(--dim); font-size:12.5px}
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid; grid-template-columns:1.55fr 1fr; gap:20px; margin-bottom:18px; align-items:start;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+  .heroMain{
+    background:linear-gradient(160deg, var(--panel2), var(--panel));
+    border:1px solid var(--border); border-radius:16px; padding:24px 26px;
+  }
+  .eyebrow{font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .heroMain h1{margin:6px 0 8px; font-size:31px; line-height:1.15; letter-spacing:-.3px}
+  .desc{color:#b9c4d8; margin:0 0 14px; font-size:14.5px; max-width:70ch}
+  .tags{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
+    font-size:12px; background:var(--panel); border:1px solid var(--border); color:#c7d2e5;
+  }
+  .chip.amber{border-color:rgba(245,158,11,.45); color:#fcd34d; background:rgba(245,158,11,.08)}
+  .chip.rose{border-color:rgba(251,113,133,.45); color:#fda4af; background:rgba(251,113,133,.08)}
+  .chip.sky{border-color:rgba(56,189,248,.4); color:#7dd3fc; background:rgba(56,189,248,.08)}
+  .chip.green{border-color:rgba(52,211,153,.4); color:#6ee7b7; background:rgba(52,211,153,.08)}
+  .chip.purple{border-color:rgba(192,132,252,.4); color:#d8b4fe; background:rgba(192,132,252,.08)}
+  .chip.gray{color:var(--muted)}
+  /* overview cards */
+  .heroSide{display:grid; gap:14px; align-content:start}
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px;
+  }
+  .card h3{
+    margin:0 0 10px; font-size:11.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); font-weight:700;
+  }
+  .kvGrid{display:grid; grid-template-columns:1fr 1fr; gap:8px 16px}
+  .kv{display:flex; flex-direction:column}
+  .kv .k{font-size:11.5px; color:var(--dim)}
+  .kv .v{font-size:16px; font-weight:650}
+  .kv .v small{font-weight:400; color:var(--muted); font-size:12px}
+  .stackBar{display:flex; height:10px; border-radius:6px; overflow:hidden; background:#0c1226; margin-top:10px}
+  .stackBar .segA{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .stackBar .segP{background:linear-gradient(90deg,#38bdf8,#0ea5e9)}
+  .stackLegend{display:flex; gap:14px; font-size:12px; color:var(--muted); margin-top:6px}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:1px}
+  .counts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center}
+  .counts .n{font-size:22px; font-weight:750; color:#fde68a}
+  .counts .l{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px}
+  .noteBlock{font-size:13.5px; color:#c7d2e5}
+  .noteBlock b{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:3px}
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:flex; gap:4px; border-bottom:1px solid var(--border); margin:22px 0 20px; overflow-x:auto;
+  }
+  .tab{
+    background:none; border:none; color:var(--muted); font:inherit; font-size:14px; font-weight:600;
+    padding:10px 16px; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; border-radius:8px 8px 0 0;
+  }
+  .tab:hover{color:var(--text); background:rgba(255,255,255,.03)}
+  .tab.active{color:#fcd34d; border-bottom-color:var(--accent)}
+  .tab .cnt{font-size:11px; color:var(--dim); margin-left:5px; font-weight:500}
+  .secHead{display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+  .secHead h2{margin:0; font-size:19px; letter-spacing:-.2px}
+  .secHead p{margin:0; color:var(--muted); font-size:13px}
+  .empty{padding:34px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:12px}
+  /* ---------- timeline ---------- */
+  .legend{display:flex; flex-wrap:wrap; gap:16px; font-size:12.5px; color:var(--muted); margin-bottom:12px}
+  .tl-wrap{overflow-x:auto; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:8px 6px}
+  .tl-wrap svg{display:block; min-width:860px}
+  .tl-grid{stroke:rgba(148,163,184,.14); stroke-width:1}
+  .tl-tick{fill:#7c8aa5; font-size:11px; font-family:var(--mono)}
+  .tl-rowbg{fill:transparent}
+  .tl-row:hover .tl-rowbg{fill:rgba(255,255,255,.035)}
+  .tl-label{fill:#dbe4f3; font-size:12.5px}
+  .tl-bartext{fill:#0b1020; font-size:11px; font-weight:700; font-family:var(--mono); pointer-events:none}
+  /* ---------- steps ---------- */
+  .stepList{display:grid; gap:14px}
+  .stepCard{
+    background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--border);
+    border-radius:var(--radius); padding:16px 18px;
+  }
+  .stepCard:target{border-color:var(--accent); box-shadow:0 0 0 2px rgba(245,158,11,.25)}
+  .stepHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .ord{
+    display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; padding:0 7px;
+    border-radius:8px; background:var(--panel2); border:1px solid var(--border); font-weight:750; font-size:13.5px;
+  }
+  .stepId{font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+  .stepInstr{margin:0 0 12px; font-size:14.5px; color:#e3eaf6}
+  .stepMeta{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px}
+  .metaChip{font-size:12px; padding:3px 9px; border-radius:7px; background:#0f1730; border:1px solid var(--border); color:#c3cee0}
+  .metaChip b{color:#fcd34d; font-weight:650}
+  .actRow{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px}
+  .act{
+    font-size:12px; padding:3px 9px; border-radius:7px; background:rgba(56,189,248,.08);
+    border:1px solid rgba(56,189,248,.28); color:#a5e0fb;
+  }
+  .act b{color:#e0f2fe; font-weight:650}
+  .cues{background:#0f1730; border:1px solid var(--border); border-radius:10px; padding:9px 12px; margin-top:8px}
+  .cues .cueTitle{font-size:11px; text-transform:uppercase; letter-spacing:1.2px; color:var(--dim); margin-bottom:5px; font-weight:700}
+  .cue{display:flex; gap:8px; font-size:13px; color:#c9d4e6; padding:2px 0}
+  .cue .sense{flex:0 0 92px; color:var(--muted); font-size:12px; text-transform:capitalize}
+  .deps{margin-top:9px; font-size:12.5px; color:var(--muted)}
+  .deps a{color:#7dd3fc; text-decoration:none; border-bottom:1px dotted rgba(125,211,252,.5)}
+  .deps a:hover{color:#bae6fd}
+  .comboBox{
+    margin-top:10px; background:rgba(192,132,252,.07); border:1px solid rgba(192,132,252,.3);
+    border-radius:10px; padding:10px 13px; font-size:13px;
+  }
+  .comboBox .cbHead{font-weight:700; color:#e9d5ff; margin-bottom:4px}
+  .comboBox .cbIn{color:#cbd5e1; font-size:12.5px}
+  .comboBox .cbNote{color:var(--muted); font-style:italic; margin-top:5px}
+  /* ---------- ingredients table ---------- */
+  .tableWrap{overflow-x:auto; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius)}
+  table{border-collapse:collapse; width:100%; font-size:13.5px}
+  th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1.1px; color:var(--dim);
+    padding:10px 14px; border-bottom:1px solid var(--border); white-space:nowrap; background:#101830;
+  }
+  td{padding:10px 14px; border-bottom:1px solid rgba(39,52,84,.6); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.025)}
+  .ingName{font-weight:650}
+  .ingSub{font-size:12px; color:var(--muted); margin-top:2px}
+  .qval{font-family:var(--mono); font-size:13px; white-space:nowrap}
+  .qbar{height:7px; border-radius:4px; background:#0c1226; margin-top:5px; min-width:80px; overflow:hidden}
+  .qbar > span{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#fbbf24,#f59e0b); opacity:.85}
+  .qbar.vol > span{background:linear-gradient(90deg,#38bdf8,#0ea5e9)}
+  .qbar.cnt > span{background:linear-gradient(90deg,#34d399,#10b981)}
+  .subList{font-size:12.5px; color:#c7d2e5}
+  .subList .arrow{color:var(--purple)}
+  .subNote{font-size:12px; color:var(--muted); font-style:italic}
+  .mini{font-size:11.5px; color:var(--muted)}
+  /* ---------- flow ---------- */
+  .flowScroll{overflow-x:auto; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px}
+  .flowInner{position:relative}
+  .flowNode{
+    position:absolute; width:220px; height:64px; border-radius:11px; padding:9px 12px;
+    background:var(--panel2); border:1px solid var(--border); overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .flowNode .fnTitle{font-size:13px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .flowNode .fnSub{font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:3px; font-family:var(--mono)}
+  .flowNode.ingredient{border-left:4px solid var(--accent)}
+  .flowNode.ingredient.optional{border-left-color:var(--dim); border-style:dashed; opacity:.82}
+  .flowNode.combo{border-left:4px solid var(--purple); background:linear-gradient(160deg,#211a40,#182241)}
+  .flowNode.sub{border-left:4px solid var(--green)}
+  .flowNode .fnBadge{
+    position:absolute; top:8px; right:8px; font-size:10px; padding:1px 6px; border-radius:999px;
+    background:rgba(192,132,252,.18); color:#d8b4fe; border:1px solid rgba(192,132,252,.35);
+  }
+  .flowNode .fnBadge.opt{background:rgba(148,163,184,.12); color:var(--muted); border-color:var(--border)}
+  /* ---------- equipment ---------- */
+  .eqGroup{margin-bottom:20px}
+  .eqGroupTitle{font-size:12px; text-transform:uppercase; letter-spacing:1.3px; color:var(--muted); margin:0 0 9px; font-weight:700}
+  .eqGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px}
+  .eqCard{background:var(--panel); border:1px solid var(--border); border-radius:11px; padding:13px 15px}
+  .eqCard.optional{border-style:dashed; opacity:.85}
+  .eqCard .eqName{font-weight:650; font-size:14px}
+  .eqCard .eqMeta{font-size:12px; color:var(--muted); margin-top:3px}
+  .eqCard .eqUse{font-size:12px; color:#a5b4cc; margin-top:7px; padding-top:7px; border-top:1px dashed var(--border)}
+  /* ---------- json ---------- */
+  .jsonBox{
+    background:#0a0f1e; border:1px solid var(--border); border-radius:var(--radius); padding:18px;
+    font-family:var(--mono); font-size:12.5px; color:#c9d6ee; overflow:auto; max-height:640px; white-space:pre;
+  }
+  @media print{
+    body{background:#fff; color:#111}
+    .topbar,.tabs,.foot,.toast{display:none !important}
+    .heroMain,.card,.stepCard,.tl-wrap,.tableWrap,.flowScroll,.eqCard{background:#fff; color:#111; border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+<div id="dropOverlay"><div class="dropInner">Drop recipe JSON files to load</div></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brandMark">🍳</span><span>Recipe Viewer</span></div>
+  <div class="spacer"></div>
+  <label class="selectWrap">
+    <span class="sr">Recipe</span>
+    <select id="recipeSelect"></select>
+  </label>
+  <label class="btn">Open JSON…<input id="fileInput" type="file" accept=".json,application/json" multiple hidden></label>
+</header>
+
+<div id="toast" class="toast"></div>
+<main id="view"></main>
+<footer class="foot">Recipe Viewer · offline single-file · compatible with recipe schema v1.2 / v1.3 · drop JSON files anywhere on the page</footer>
+
+<script id="embedded-recipes" type="application/json">[{"id": "a5cd3278-456a-44c6-b2bc-57b00494008d", "version": "1.2.0", "title": "Blueberry Muffins", "description": "Tender, buttermilk-style blueberry muffins with a high, domed top. A hot initial bake sets the rise, then the oven is lowered so the berries stay juicy and the crumb stays moist. Makes 12 standard muffins.", "classification": {"cuisines": ["american"], "courses": ["breakfast", "snack", "dessert"], "dietary_tags": ["vegetarian"], "difficulty": "easy"}, "yield": {"quantity": 12, "unit": "muffins", "serving_weight_grams": 95, "scalable": true}, "timing": {"prep_duration": "PT15M", "cook_duration": "PT22M", "rest_duration": "PT10M", "total_duration": "PT45M", "active_minutes": 15, "passive_minutes": 30}, "equipment": [{"id": "eq_oven", "name": "Oven", "category": "appliance"}, {"id": "eq_muffin_tin", "name": "12-cup standard muffin tin", "category": "vessel", "capacity_ml": 1440}, {"id": "eq_paper_liners", "name": "Paper muffin liners (12)", "category": "tool"}, {"id": "eq_bowl_large", "name": "Large mixing bowl", "category": "vessel", "capacity_ml": 3000}, {"id": "eq_bowl_medium", "name": "Medium mixing bowl", "category": "vessel", "capacity_ml": 2000}, {"id": "eq_saucepan", "name": "Small saucepan", "category": "vessel", "capacity_ml": 1000}, {"id": "eq_whisk", "name": "Balloon whisk", "category": "tool"}, {"id": "eq_spatula", "name": "Silicone spatula", "category": "tool"}, {"id": "eq_scoop", "name": "Ice-cream scoop (3 tbsp)", "category": "tool", "optional": true}, {"id": "eq_skewer", "name": "Wooden skewer or toothpick", "category": "tool"}, {"id": "eq_cooling_rack", "name": "Wire cooling rack", "category": "tool"}], "ingredients": [{"id": "ing_flour", "canonical_id": "usda:20081", "name": "All-purpose flour", "raw_text": "280 g (2 1/4 cups) all-purpose flour", "quantity": {"value": 280, "unit": "g", "unit_system": "metric"}, "state": "room_temperature"}, {"id": "ing_sugar", "canonical_id": "usda:19335", "name": "Granulated sugar", "raw_text": "150 g (3/4 cup) granulated sugar", "quantity": {"value": 150, "unit": "g", "unit_system": "metric"}}, {"id": "ing_baking_powder", "canonical_id": "usda:18369", "name": "Baking powder", "raw_text": "2 tsp baking powder", "quantity": {"value": 8, "unit": "g", "unit_system": "metric"}}, {"id": "ing_salt", "canonical_id": "usda:2047", "name": "Fine sea salt", "raw_text": "1/2 tsp fine sea salt", "quantity": {"value": 3, "unit": "g", "unit_system": "metric"}}, {"id": "ing_butter", "canonical_id": "usda:1001", "name": "Unsalted butter", "raw_text": "85 g (6 tbsp) unsalted butter, melted and cooled", "quantity": {"value": 85, "unit": "g", "unit_system": "metric"}, "state": "melted"}, {"id": "ing_eggs", "canonical_id": "usda:1123", "name": "Eggs", "raw_text": "2 large eggs, at room temperature", "quantity": {"value": 2, "unit": "unit", "unit_system": "count"}, "state": "room_temperature"}, {"id": "ing_milk", "canonical_id": "usda:1077", "name": "Whole milk", "raw_text": "180 ml (3/4 cup) whole milk, at room temperature", "quantity": {"value": 180, "unit": "ml", "unit_system": "metric"}, "state": "room_temperature"}, {"id": "ing_vanilla", "canonical_id": "usda:2050", "name": "Vanilla extract", "raw_text": "2 tsp vanilla extract", "quantity": {"value": 10, "unit": "ml", "unit_system": "metric"}}, {"id": "ing_blueberries", "canonical_id": "usda:9050", "name": "Fresh blueberries", "raw_text": "200 g (about 1 1/3 cups) fresh blueberries", "quantity": {"value": 200, "unit": "g", "unit_system": "metric"}, "preparation": ["picked over", "dried"], "state": "room_temperature", "scaling_policy": "linear", "substitutions": [{"ingredient_ref": "ing_frozen_blueberries", "ratio": 1.0, "notes": "Do not thaw; toss with 1 tbsp of the flour and fold in frozen, adding 2-3 minutes to the bake."}]}, {"id": "ing_frozen_blueberries", "canonical_id": "usda:9051", "name": "Frozen blueberries", "raw_text": "200 g frozen blueberries (substitute for fresh; does not appear on the shopping list unless used)", "quantity": {"value": 200, "unit": "g", "unit_system": "metric"}, "optional": true, "state": "chilled"}, {"id": "ing_lemon_zest", "canonical_id": "usda:9152", "name": "Lemon zest", "raw_text": "1 tsp finely grated lemon zest (about 1 lemon)", "quantity": {"value": 5, "unit": "g", "unit_system": "metric"}, "preparation": ["finely grated"], "scaling_policy": "sublinear"}, {"id": "ing_coarse_sugar", "canonical_id": "usda:19364", "name": "Coarse turbinado sugar", "raw_text": "1 tbsp coarse turbinado sugar, for topping (optional)", "quantity": {"value": 12, "unit": "g", "unit_system": "metric"}, "optional": true}], "combinations": [{"id": "comb_dry", "step_id": "st_whisk_dry", "timing_relation": "at_start", "target_equipment_id": "eq_bowl_large", "method": "whisk", "addition_style": "all_at_once", "inputs": [{"ref_type": "ingredient", "ref_id": "ing_flour", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_sugar", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_baking_powder", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_salt", "portion_fraction": 1}], "output_label": "dry mix", "notes": "Whisk 30 seconds so the baking powder and salt are evenly dispersed."}, {"id": "comb_wet", "step_id": "st_whisk_wet", "timing_relation": "at_start", "target_equipment_id": "eq_bowl_medium", "method": "whisk", "addition_style": "slow_stream", "inputs": [{"ref_type": "ingredient", "ref_id": "ing_eggs", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_milk", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_butter", "portion_fraction": 1, "note": "Stream in while whisking so the warm butter does not cook the egg."}, {"ref_type": "ingredient", "ref_id": "ing_vanilla", "portion_fraction": 1}], "output_label": "wet mix"}, {"id": "comb_batter", "step_id": "st_fold_batter", "timing_relation": "at_start", "target_equipment_id": "eq_bowl_large", "method": "fold", "addition_style": "in_batches", "inputs": [{"ref_type": "combination_output", "ref_id": "comb_wet", "portion_fraction": 1}, {"ref_type": "combination_output", "ref_id": "comb_dry", "portion_fraction": 1}], "output_label": "muffin batter", "notes": "Add the wet mix to the dry in two or three additions, folding only until no dry flour remains; a few lumps are fine and over-mixing makes the muffins tough."}, {"id": "comb_berries", "step_id": "st_fold_berries", "timing_relation": "at_start", "target_equipment_id": "eq_bowl_large", "method": "fold", "addition_style": "all_at_once", "inputs": [{"ref_type": "combination_output", "ref_id": "comb_batter", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_blueberries", "portion_fraction": 1}, {"ref_type": "ingredient", "ref_id": "ing_lemon_zest", "portion_fraction": 1}], "output_label": "blueberry muffin batter", "notes": "Use a light hand: 3 to 4 folds, just enough to distribute the berries without crushing them."}], "steps": [{"id": "st_preheat", "order": 1, "phase": "mise_en_place", "parallel_group": null, "instruction": "Position a rack in the middle of the oven and preheat to 220 C (425 F). Line all 12 cups of the muffin tin with paper liners.", "actions": [{"verb": "preheat", "equipment_id": "eq_oven", "temperature": {"value": 220, "unit": "C"}}, {"verb": "line", "equipment_id": "eq_muffin_tin"}], "duration": {"min_seconds": 600, "max_seconds": 900, "mode": "passive", "timer_label": "oven preheat"}, "sensory_cues": [{"sense": "temperature", "description": "Oven fully reaches 220 C before the batter goes in."}]}, {"id": "st_melt_butter", "order": 2, "phase": "prep", "parallel_group": "g_prep", "depends_on": ["st_preheat"], "instruction": "Melt the butter in a small saucepan over low heat, swirling until no solids remain. Remove from the heat and let it cool until just warm to the touch, about 5 minutes.", "actions": [{"verb": "melt", "equipment_id": "eq_saucepan", "temperature": {"heat_level": "low"}}], "duration": {"min_seconds": 180, "max_seconds": 420, "mode": "active"}, "sensory_cues": [{"sense": "visual", "description": "Butter is fully liquid and golden; stop before it browns or the milk solids darken."}]}, {"id": "st_whisk_dry", "order": 3, "phase": "prep", "parallel_group": "g_prep", "depends_on": ["st_preheat"], "instruction": "In the large bowl, whisk together the flour, sugar, baking powder, and salt for about 30 seconds until evenly combined.", "actions": [{"verb": "whisk", "equipment_id": "eq_whisk"}], "duration": {"min_seconds": 30, "max_seconds": 45, "mode": "active"}, "sensory_cues": [{"sense": "visual", "description": "No streaks of baking powder remain; the mixture looks uniform."}]}, {"id": "st_whisk_wet", "order": 4, "phase": "prep", "parallel_group": "g_prep", "depends_on": ["st_melt_butter"], "instruction": "In the medium bowl, whisk the eggs until smooth, then stream in the milk, warm melted butter, and vanilla while whisking constantly until fully emulsified.", "actions": [{"verb": "whisk", "equipment_id": "eq_whisk"}], "duration": {"min_seconds": 60, "max_seconds": 90, "mode": "active"}, "sensory_cues": [{"sense": "visual", "description": "Wet mix is a uniform pale yellow with no floating ribbons of butter."}]}, {"id": "st_fold_batter", "order": 5, "phase": "prep", "parallel_group": null, "depends_on": ["st_whisk_dry", "st_whisk_wet"], "instruction": "Pour the wet mix over the dry mix in two or three additions, folding with the spatula after each until the flour is just hydrated. A few small lumps are fine.", "actions": [{"verb": "fold", "equipment_id": "eq_spatula"}], "duration": {"min_seconds": 45, "max_seconds": 90, "mode": "active"}, "sensory_cues": [{"sense": "texture", "description": "Batter is thick and scoopable, not runny; the spatula leaves soft folds."}, {"sense": "visual", "description": "No dry flour pockets remain."}]}, {"id": "st_fold_berries", "order": 6, "phase": "prep", "parallel_group": null, "depends_on": ["st_fold_batter"], "instruction": "Add the blueberries and lemon zest and fold them in with just 3 or 4 strokes, distributing them evenly while keeping them mostly intact.", "actions": [{"verb": "fold", "equipment_id": "eq_spatula"}], "duration": {"min_seconds": 15, "max_seconds": 30, "mode": "active"}, "sensory_cues": [{"sense": "visual", "description": "Berries are coated, mostly whole, and not streaking the batter purple."}]}, {"id": "st_scoop", "order": 7, "phase": "prep", "parallel_group": null, "depends_on": ["st_fold_berries"], "instruction": "Divide the batter among the 12 lined cups, filling each about three-quarters full (a level 3-tbsp scoop per cup). If using, sprinkle the coarse sugar evenly over the tops.", "actions": [{"verb": "portion", "equipment_id": "eq_scoop"}], "duration": {"min_seconds": 120, "max_seconds": 180, "mode": "active"}, "sensory_cues": [{"sense": "visual", "description": "All 12 cups are evenly filled to about three-quarters with no cup more than full."}]}, {"id": "st_bake", "order": 8, "phase": "cook", "parallel_group": null, "depends_on": ["st_scoop"], "instruction": "Bake at 220 C (425 F) for 5 minutes, then reduce the oven to 190 C (375 F) and bake 15 to 17 minutes more, until the tops are domed and golden and a skewer inserted into the center comes out with at most a few moist crumbs.", "actions": [{"verb": "bake", "equipment_id": "eq_oven", "temperature": {"value": 220, "unit": "C"}}, {"verb": "bake", "equipment_id": "eq_oven", "temperature": {"value": 190, "unit": "C"}}], "duration": {"min_seconds": 1200, "max_seconds": 1320, "mode": "attended_interval", "timer_label": "5 min at 220 C, then 15-17 min at 190 C"}, "sensory_cues": [{"sense": "visual", "description": "Tops are domed and golden brown and no longer look wet or shiny in the center."}, {"sense": "texture", "description": "A skewer in the center comes out clean or with moist crumbs, not wet batter."}, {"sense": "aroma", "description": "Sweet vanilla and cooked berry aroma fills the kitchen."}]}, {"id": "st_rest", "order": 9, "phase": "rest", "parallel_group": null, "depends_on": ["st_bake"], "instruction": "Let the muffins rest in the tin for 5 minutes so the crumb sets.", "actions": [], "duration": {"min_seconds": 300, "max_seconds": 300, "mode": "passive", "timer_label": "rest in tin"}, "sensory_cues": [{"sense": "visual", "description": "Muffin tops have settled slightly and pull away from the liners at the edges."}]}, {"id": "st_cool", "order": 10, "phase": "finish", "parallel_group": null, "depends_on": ["st_rest"], "instruction": "Transfer the muffins to the wire rack and cool at least 10 minutes before eating; they are best served warm the same day.", "actions": [{"verb": "cool", "equipment_id": "eq_cooling_rack"}], "duration": {"min_seconds": 600, "max_seconds": 900, "mode": "passive", "timer_label": "cool on rack"}, "sensory_cues": [{"sense": "texture", "description": "Muffins feel set on the sides and hold their shape when lifted."}]}]}]</script>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------- state ----------------
+  var state = { recipes: [], sources: [], current: 0, tab: "timeline" };
+  var view = document.getElementById("view");
+  var selectEl = document.getElementById("recipeSelect");
+  var fileInput = document.getElementById("fileInput");
+  var toastEl = document.getElementById("toast");
+  var overlay = document.getElementById("dropOverlay");
+  var toastTimer = null;
+
+  // ---------------- helpers ----------------
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function toast(msg, isErr){
+    toastEl.textContent = msg;
+    toastEl.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.className = "toast"; }, 3200);
+  }
+  function truncate(s, n){
+    s = String(s || "");
+    return s.length > n ? s.slice(0, n - 1) + "…" : s;
+  }
+  function fmtDur(sec){
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    if (sec < 60) return sec + "s";
+    if (sec < 3600) {
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return s ? m + "m " + s + "s" : m + "m";
+    }
+    var h = Math.floor(sec / 3600), mm = Math.round((sec % 3600) / 60);
+    return mm ? h + "h " + mm + "m" : h + "h";
+  }
+  function fmtAxis(t){
+    if (t === 0) return "0";
+    if (t >= 3600) { var h = t / 3600; return (Math.round(h * 10) / 10) + "h"; }
+    if (t >= 60) { var m = Math.floor(t / 60), s = Math.round(t % 60); return s ? m + "m" + (s < 10 ? "0" : "") + s + "s" : m + "m"; }
+    return t + "s";
+  }
+  function isoToSec(str){
+    if (!str) return null;
+    var m = /^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$/.exec(String(str).trim());
+    if (!m) return null;
+    var w = +(m[1] || 0), d = +(m[2] || 0), h = +(m[3] || 0), mi = +(m[4] || 0), s = +(m[5] || 0);
+    return Math.round(w * 604800 + d * 86400 + h * 3600 + mi * 60 + s);
+  }
+  function fmtTemp(t){
+    if (!t) return "";
+    if (t.value != null) return t.value + " " + (t.unit || "C");
+    if (t.heat_level) return String(t.heat_level).replace(/_/g, " ") + " heat";
+    return "";
+  }
+  function phaseColor(p){
+    return ({
+      mise_en_place:"#94a3b8", prep:"#fbbf24", cook:"#f97316",
+      finish:"#34d399", rest:"#60a5fa", plate:"#f472b6"
+    })[p] || "#64748b";
+  }
+  function phaseChipClass(p){
+    return ({ mise_en_place:"gray", prep:"amber", cook:"rose", finish:"green", rest:"sky", plate:"purple" })[p] || "gray";
+  }
+  function modeColor(m){
+    return ({ active:"#f59e0b", passive:"#38bdf8", attended_interval:"#c084fc" })[m] || "#94a3b8";
+  }
+  function senseIcon(s){
+    return ({ visual:"👁", aroma:"👃", sound:"👂", texture:"✋", temperature:"🌡" })[s] || "•";
+  }
+  function slices(arr){
+    if (!arr) return "";
+    return '<div class="sliceRow">' + arr.map(function(a){ return '<span class="slice">' + esc(a) + '</span>'; }).join('<span class="sep">›</span>') + '</div>';
+  }
+  function attr(tag, attrs, inner){
+    var s = "<" + tag;
+    Object.keys(attrs || {}).forEach(function(k){ s += " " + k + '="' + esc(attrs[k]) + '"'; });
+    return s + ">" + inner + "</" + tag + ">";
+  }
+
+  // ---------------- scheduling ----------------
+  function stepDuration(s){
+    if (!s.duration) return {min:0, max:0, expected:0};
+    var d = s.duration;
+    var mn = d.min_seconds != null ? d.min_seconds : (d.max_seconds != null ? d.max_seconds : 0);
+    var mx = d.max_seconds != null ? d.max_seconds : mn;
+    return {min:mn, max:mx, expected:(mn + mx) / 2};
+  }
+  function schedule(r){
+    var steps = (r.steps || []).slice().sort(function(a,b){ return (a.order || 0) - (b.order || 0); });
+    var byId = {};
+    steps.forEach(function(s){ byId[s.id] = s; });
+    var start = {}, end = {}, busy = {};
+    function calc(s){
+      if (start[s.id] !== undefined) return;
+      if (busy[s.id]) { start[s.id] = 0; end[s.id] = stepDuration(s).expected; return; }
+      busy[s.id] = true;
+      var st = 0;
+      (s.depends_on || []).forEach(function(depId){
+        var dep = byId[depId];
+        if (dep) { calc(dep); st = Math.max(st, end[dep.id]); }
+      });
+      delete busy[s.id];
+      start[s.id] = st;
+      end[s.id] = st + stepDuration(s).expected;
+    }
+    steps.forEach(calc);
+    var maxEnd = 0;
+    steps.forEach(function(s){ maxEnd = Math.max(maxEnd, end[s.id] || 0); });
+    return { steps: steps, start: start, end: end, maxEnd: maxEnd };
+  }
+  function niceStep(raw){
+    var steps = [15,30,60,120,180,300,600,900,1200,1800,3600,7200,10800,14400,28800,43200,86400];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) return steps[i];
+    return Math.ceil(raw / 86400) * 86400;
+  }
+
+  // ---------------- hero ----------------
+  function heroHTML(r){
+    var cls = r.classification || {};
+    var tags = [];
+    (cls.cuisines || []).forEach(function(c){ tags.push('<span class="chip amber">🍽 ' + esc(c) + '</span>'); });
+    (cls.courses || []).forEach(function(c){ tags.push('<span class="chip sky">' + esc(c) + '</span>'); });
+    (cls.dietary_tags || []).forEach(function(c){ tags.push('<span class="chip green">🌿 ' + esc(c) + '</span>'); });
+    if (cls.difficulty) tags.push('<span class="chip">difficulty: ' + esc(cls.difficulty) + '</span>');
+    (r.allergens || []).forEach(function(a){ tags.push('<span class="chip rose">⚠ ' + esc(a) + '</span>'); });
+
+    // timing card
+    var t = r.timing || {};
+    var timeBits = [];
+    [["Lead", t.lead_time_duration], ["Prep", t.prep_duration], ["Cook", t.cook_duration],
+     ["Rest", t.rest_duration], ["Total", t.total_duration]].forEach(function(pair){
+      if (!pair[1]) return;
+      var sec = isoToSec(pair[1]);
+      timeBits.push('<div class="kv"><span class="k">' + pair[0] + '</span><span class="v">' +
+        esc(sec != null ? fmtDur(sec) : pair[1]) + ' <small>' + esc(pair[1]) + '</small></span></div>');
+    });
+    if (t.active_minutes != null || t.passive_minutes != null) {
+      timeBits.push('<div class="kv"><span class="k">Active</span><span class="v">' + (t.active_minutes != null ? esc(t.active_minutes) : "–") + ' <small>min</small></span></div>');
+      timeBits.push('<div class="kv"><span class="k">Passive</span><span class="v">' + (t.passive_minutes != null ? esc(t.passive_minutes) : "–") + ' <small>min</small></span></div>');
+    }
+    var apTotal = (Number(t.active_minutes) || 0) + (Number(t.passive_minutes) || 0);
+    var stack = "";
+    if (apTotal > 0) {
+      var aPct = ((Number(t.active_minutes) || 0) / apTotal * 100).toFixed(1);
+      stack = '<div class="stackBar"><div class="segA" style="width:' + aPct + '%"></div><div class="segP" style="width:' + (100 - aPct) + '%"></div></div>' +
+        '<div class="stackLegend"><span><span class="dot" style="background:#f59e0b"></span>active ' + esc(t.active_minutes || 0) + ' min</span>' +
+        '<span><span class="dot" style="background:#38bdf8"></span>passive ' + esc(t.passive_minutes || 0) + ' min</span></div>';
+    }
+
+    // yield card
+    var y = r.yield || {};
+    var yieldBits = [];
+    if (y.quantity != null) yieldBits.push('<div class="kv"><span class="k">Makes</span><span class="v">' + esc(y.quantity) + ' <small>' + esc(y.unit || "servings") + '</small></span></div>');
+    if (y.serving_weight_grams != null) {
+      yieldBits.push('<div class="kv"><span class="k">Per serving</span><span class="v">' + esc(y.serving_weight_grams) + ' <small>g</small></span></div>');
+      if (y.quantity != null) yieldBits.push('<div class="kv"><span class="k">Total weight</span><span class="v">' + esc(Math.round(y.quantity * y.serving_weight_grams)) + ' <small>g</small></span></div>');
+    }
+    if (y.unit_system) yieldBits.push('<div class="kv"><span class="k">Unit system</span><span class="v" style="font-size:14px">' + esc(y.unit_system) + '</span></div>');
+    if (y.scalable != null) yieldBits.push('<div class="kv"><span class="k">Scalable</span><span class="v" style="font-size:14px">' + (y.scalable ? "Yes" : "No") + '</span></div>');
+
+    var counts = '<div class="counts">' +
+      '<div><div class="n">' + (r.steps || []).length + '</div><div class="l">Steps</div></div>' +
+      '<div><div class="n">' + (r.ingredients || []).length + '</div><div class="l">Ingredients</div></div>' +
+      '<div><div class="n">' + (r.equipment || []).length + '</div><div class="l">Equipment</div></div>' +
+      '<div><div class="n">' + (r.combinations || []).length + '</div><div class="l">Combos</div></div>' +
+      '</div>';
+
+    var extra = "";
+    var notes = [];
+    if (r.notes) notes.push('<div class="noteBlock"><b>Notes</b>' + esc(r.notes) + '</div>');
+    if (r.storage) notes.push('<div class="noteBlock"><b>Storage</b>' + esc(r.storage) + '</div>');
+    if (r.source) {
+      var src = [];
+      if (r.source.name) src.push(esc(r.source.name));
+      if (r.source.author) src.push("by " + esc(r.source.author));
+      if (r.source.url) src.push('<a style="color:#7dd3fc" href="' + esc(r.source.url) + '" target="_blank" rel="noopener">source ↗</a>');
+      notes.push('<div class="noteBlock"><b>Source</b>' + src.join(" · ") + '</div>');
+    }
+    if (notes.length) extra = '<div class="card" style="display:grid;gap:10px">' + notes.join("") + '</div>';
+
+    return '' +
+    '<div class="hero">' +
+      '<div class="heroMain">' +
+        '<div class="eyebrow">Recipe · v' + esc(r.version || "?") + '</div>' +
+        '<h1>' + esc(r.title || "Untitled recipe") + '</h1>' +
+        (r.description ? '<p class="desc">' + esc(r.description) + '</p>' : '') +
+        '<div class="tags">' + tags.join("") + '</div>' +
+        '<div style="margin-top:14px" class="mini">ID: <span style="font-family:var(--mono)">' + esc(r.id || "—") + '</span></div>' +
+        (r.image ? '<div style="margin-top:12px"><img src="' + esc(r.image) + '" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--border)"></div>' : '') +
+      '</div>' +
+      '<div class="heroSide">' +
+        '<div class="card"><h3>Timing</h3><div class="kvGrid">' + timeBits.join("") + '</div>' + stack + '</div>' +
+        (yieldBits.length ? '<div class="card"><h3>Yield</h3><div class="kvGrid">' + yieldBits.join("") + '</div></div>' : '') +
+        '<div class="card"><h3>Contents</h3>' + counts + '</div>' +
+        extra +
+      '</div>' +
+    '</div>';
+  }
+
+  // ---------------- tabs ----------------
+  function tabsHTML(r){
+    var sch = schedule(r);
+    var tabs = [
+      ["timeline", "Timeline", null],
+      ["steps", "Steps", (r.steps || []).length],
+      ["ingredients", "Ingredients", (r.ingredients || []).length],
+      ["flow", "Combination flow", (r.combinations || []).length],
+      ["equipment", "Equipment", (r.equipment || []).length],
+      ["json", "JSON", null]
+    ];
+    return '<nav class="tabs">' + tabs.map(function(t){
+      return '<button class="tab' + (state.tab === t[0] ? " active" : "") + '" data-tab="' + t[0] + '">' +
+        esc(t[1]) + (t[2] != null ? '<span class="cnt">' + t[2] + '</span>' : '') + '</button>';
+    }).join("") + '</nav>';
+  }
+
+  // ---------------- timeline ----------------
+  function timelineHTML(r){
+    var sch = schedule(r);
+    var steps = sch.steps;
+    if (!steps.length) return '<div class="empty">This recipe has no steps.</div>';
+    var W = 1120, labelW = 300, padR = 36, rowH = 40, topPad = 40, botPad = 18;
+    var chartW = W - labelW - padR;
+    var span = Math.max(1, sch.maxEnd * 1.03);
+    function x(t){ return labelW + (t / span) * chartW; }
+    var H = topPad + steps.length * rowH + botPad;
+
+    var tickStep = niceStep(span / 7);
+    var grid = "";
+    for (var t = 0; t <= span; t += tickStep) {
+      var px = x(t);
+      grid += '<line x1="' + px + '" y1="' + (topPad - 6) + '" x2="' + px + '" y2="' + (H - botPad) + '" class="tl-grid"/>';
+      grid += '<text x="' + px + '" y="' + (topPad - 14) + '" class="tl-tick" text-anchor="middle">' + esc(fmtAxis(t)) + '</text>';
+    }
+
+    var rows = steps.slice().sort(function(a, b){
+      return (sch.start[a.id] - sch.start[b.id]) || (a.order - b.order);
+    });
+    var body = "";
+    rows.forEach(function(s, i){
+      var y = topPad + i * rowH;
+      var d = s.duration || {};
+      var mode = d.mode || "active";
+      var col = modeColor(mode);
+      var bx = x(sch.start[s.id]);
+      var bw = Math.max(4, x(sch.end[s.id]) - bx);
+      var dur = stepDuration(s);
+      var rangeTxt = dur.min === dur.max ? fmtDur(dur.min) : fmtDur(dur.min) + "–" + fmtDur(dur.max);
+      var label = s.order + ". " + truncate(s.instruction || s.id, 34);
+      var fill = mode === "attended_interval" ? "url(#hatchPat)" : col;
+      var inner = bw > 56 ? '<text x="' + (bx + 7) + '" y="' + (y + rowH / 2 + 4) + '" class="tl-bartext">' + esc(fmtDur(dur.expected)) + '</text>' : "";
+      body += '<g class="tl-row">' +
+        '<title>' + esc("Step " + s.order + " (" + s.id + ") · " + rangeTxt + " · " + mode + (d.timer_label ? " · timer: " + d.timer_label : "")) + '</title>' +
+        '<rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" class="tl-rowbg"/>' +
+        '<rect x="8" y="' + (y + 10) + '" width="4" height="' + (rowH - 20) + '" rx="2" fill="' + phaseColor(s.phase) + '"/>' +
+        '<text x="20" y="' + (y + rowH / 2 + 4) + '" class="tl-label">' + esc(label) + '</text>' +
+        '<rect x="' + bx + '" y="' + (y + 9) + '" width="' + bw + '" height="' + (rowH - 18) + '" rx="5" fill="' + fill + '"' + (mode === "attended_interval" ? "" : ' opacity="0.92"') + '/>' +
+        inner +
+        '</g>';
+    });
+
+    var legend = '<div class="legend">' +
+      '<span><span class="dot" style="background:#f59e0b"></span>active</span>' +
+      '<span><span class="dot" style="background:#38bdf8"></span>passive</span>' +
+      '<span><span class="dot" style="background:#c084fc"></span>attended interval</span>' +
+      '<span>· bar length = midpoint of min–max duration · position = earliest start from <code>depends_on</code></span>' +
+      '</div>';
+
+    return '<div class="secHead"><h2>Timeline</h2><p>Estimated schedule ≈ ' + esc(fmtDur(sch.maxEnd)) +
+      ' wall clock (declared total: ' + esc(r.timing && r.timing.total_duration ? fmtDur(isoToSec(r.timing.total_duration)) : "—") + ')</p></div>' +
+      legend +
+      '<div class="tl-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Recipe timeline">' +
+      '<defs><pattern id="hatchPat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="7" height="7" fill="#c084fc"/><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.4)" stroke-width="2"/></pattern></defs>' +
+      grid + body + '</svg></div>';
+  }
+
+  // ---------------- steps ----------------
+  function comboInlineHTML(c, r, eqMap, ingMap, comboMap){
+    var inputs = (c.inputs || []).map(function(inp){
+      var nm = inp.ref_type === "ingredient" ? (ingMap[inp.ref_id] ? ingMap[inp.ref_id].name : inp.ref_id)
+             : inp.ref_type === "combination_output" ? (comboMap[inp.ref_id] ? (comboMap[inp.ref_id].output_label || comboMap[inp.ref_id].id) : inp.ref_id)
+             : inp.ref_id;
+      var frac = inp.portion_fraction != null && inp.portion_fraction !== 1 ? " (" + Math.round(inp.portion_fraction * 100) + "%)" : "";
+      return esc(nm) + frac;
+    }).join(", ");
+    var eq = eqMap[c.target_equipment_id];
+    return '<div class="comboBox">' +
+      '<div class="cbHead">🔀 ' + esc(c.output_label || c.method) + ' <span class="mini">— ' + esc(c.method) +
+      (eq ? " in " + esc(eq.name) : "") + (c.addition_style ? " · " + esc(c.addition_style).replace(/_/g, " ") : "") + '</span></div>' +
+      '<div class="cbIn">Inputs: ' + inputs + '</div>' +
+      (c.notes ? '<div class="cbNote">' + esc(c.notes) + '</div>' : '') +
+      '</div>';
+  }
+  function stepsHTML(r){
+    var steps = (r.steps || []).slice().sort(function(a,b){ return (a.order || 0) - (b.order || 0); });
+    if (!steps.length) return '<div class="empty">This recipe has no steps.</div>';
+    var eqMap = {}; (r.equipment || []).forEach(function(e){ eqMap[e.id] = e; });
+    var ingMap = {}; (r.ingredients || []).forEach(function(i){ ingMap[i.id] = i; });
+    var comboMap = {}; (r.combinations || []).forEach(function(c){ comboMap[c.id] = c; });
+    var orderOf = {}; steps.forEach(function(s){ orderOf[s.id] = s.order; });
+
+    var html = '<div class="secHead"><h2>Steps</h2><p>' + steps.length + ' steps, in execution order</p></div><div class="stepList">';
+    steps.forEach(function(s){
+      var d = s.duration || null;
+      var dur = stepDuration(s);
+      var meta = [];
+      if (d) {
+        var range = dur.min === dur.max ? fmtDur(dur.min) : fmtDur(dur.min) + "–" + fmtDur(dur.max);
+        meta.push('<span class="metaChip">⏱ <b>' + esc(range) + '</b>' + (d.mode ? ' · ' + esc(d.mode).replace(/_/g, " ") : "") + '</span>');
+        if (d.timer_label) meta.push('<span class="metaChip">⏲ ' + esc(d.timer_label) + '</span>');
+      }
+      if (s.parallel_group) meta.push('<span class="metaChip">∥ parallel group <b>' + esc(s.parallel_group) + '</b></span>');
+      var acts = (s.actions || []).map(function(a){
+        var eq = eqMap[a.equipment_id];
+        var tmp = fmtTemp(a.temperature);
+        return '<span class="act"><b>' + esc(a.verb) + '</b>' + (eq ? ' · ' + esc(eq.name) : '') + (tmp ? ' · ' + esc(tmp) : '') + '</span>';
+      }).join("");
+      var cues = (s.sensory_cues || []).map(function(c){
+        return '<div class="cue"><span class="sense">' + senseIcon(c.sense) + ' ' + esc(c.sense) + '</span><span>' + esc(c.description) + '</span></div>';
+      }).join("");
+      var deps = (s.depends_on || []).map(function(id){
+        return '<a href="#step-' + esc(id) + '">#' + esc(orderOf[id] != null ? orderOf[id] : "?") + ' ' + esc(id) + '</a>';
+      }).join(", ");
+      var combos = (r.combinations || []).filter(function(c){ return c.step_id === s.id; })
+        .map(function(c){ return comboInlineHTML(c, r, eqMap, ingMap, comboMap); }).join("");
+
+      html += '<article class="stepCard" id="step-' + esc(s.id) + '" style="border-left-color:' + phaseColor(s.phase) + '">' +
+        '<div class="stepHead">' +
+          '<span class="ord">' + esc(s.order) + '</span>' +
+          (s.phase ? '<span class="chip ' + phaseChipClass(s.phase) + '">' + esc(s.phase).replace(/_/g, " ") + '</span>' : '') +
+          '<span class="stepId">' + esc(s.id) + '</span>' +
+        '</div>' +
+        '<p class="stepInstr">' + esc(s.instruction) + '</p>' +
+        (meta.length ? '<div class="stepMeta">' + meta.join("") + '</div>' : '') +
+        (acts ? '<div class="actRow">' + acts + '</div>' : '') +
+        (cues ? '<div class="cues"><div class="cueTitle">Sensory cues</div>' + cues + '</div>' : '') +
+        (deps ? '<div class="deps">Depends on: ' + deps + '</div>' : '') +
+        combos +
+        '</article>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // ---------------- ingredients ----------------
+  function ingredientsHTML(r){
+    var ings = r.ingredients || [];
+    if (!ings.length) return '<div class="empty">This recipe has no ingredients.</div>';
+    var ingMap = {}; ings.forEach(function(i){ ingMap[i.id] = i; });
+    var maxByUnit = {};
+    ings.forEach(function(i){
+      var q = i.quantity || {};
+      if (q.value == null) return;
+      var key = q.unit || "unit";
+      maxByUnit[key] = Math.max(maxByUnit[key] || 0, q.value);
+    });
+    // summary
+    var totalMass = 0, totalVol = 0, optionalCount = 0;
+    ings.forEach(function(i){
+      var q = i.quantity || {};
+      if (i.optional) optionalCount++;
+      if (q.value == null) return;
+      if (q.unit === "g" || q.unit === "kg") totalMass += q.unit === "kg" ? q.value * 1000 : q.value;
+      if (q.unit === "ml" || q.unit === "l") totalVol += q.unit === "l" ? q.value * 1000 : q.value;
+    });
+
+    var rows = ings.map(function(i){
+      var q = i.quantity || {};
+      var valTxt = q.value != null ? q.value + " " + (q.unit || "")
+        : (q.min_value != null || q.max_value != null ? (q.min_value != null ? q.min_value : "?") + "–" + (q.max_value != null ? q.max_value : "?") + " " + (q.unit || "") : "—");
+      var barCls = q.unit === "ml" || q.unit === "l" ? "vol" : (q.unit === "unit" || q.unit === "clove" || q.unit === "unit(s)" ? "cnt" : "");
+      var pct = 0;
+      if (q.value != null) {
+        var key = q.unit || "unit";
+        pct = Math.max(3, Math.round((q.value / (maxByUnit[key] || 1)) * 100));
+      }
+      var bar = q.value != null ? '<div class="qbar ' + barCls + '"><span style="width:' + pct + '%"></span></div>' : '';
+      var badges = "";
+      if (i.optional) badges += '<span class="chip gray" style="margin-left:6px">optional</span>';
+      if (i.state) badges += '<span class="chip" style="margin-left:5px">' + esc(String(i.state).replace(/_/g, " ")) + '</span>';
+      if (i.scaling_policy && i.scaling_policy !== "linear") badges += '<span class="chip purple" style="margin-left:5px">' + esc(i.scaling_policy) + '</span>';
+      var prep = (i.preparation || []).map(esc).join(", ");
+      var subs = (i.substitutions || []).map(function(s){
+        var target = ingMap[s.ingredient_ref];
+        return '<div><span class="arrow">↪</span> ' + esc(target ? target.name : s.ingredient_ref) +
+          ' <span class="mini">×' + esc(s.ratio) + '</span></div>' +
+          (s.notes ? '<div class="subNote">' + esc(s.notes) + '</div>' : '');
+      }).join("");
+      return '<tr>' +
+        '<td><div class="ingName">' + esc(i.name) + badges + '</div>' +
+          '<div class="ingSub">' + esc(i.raw_text || "") + '</div>' +
+          '<div class="mini" style="font-family:var(--mono)">' + esc(i.canonical_id || i.id) + '</div></td>' +
+        '<td><div class="qval">' + esc(valTxt) + '</div>' + bar + '</td>' +
+        '<td>' + (prep ? esc(prep) : '<span class="mini">—</span>') + '</td>' +
+        '<td>' + (subs || '<span class="mini">—</span>') + '</td>' +
+      '</tr>';
+    }).join("");
+
+    return '<div class="secHead"><h2>Ingredients</h2><p>' + ings.length + ' ingredients' +
+      (optionalCount ? ' · ' + optionalCount + ' optional' : '') +
+      (totalMass ? ' · ' + Math.round(totalMass) + ' g total' : '') +
+      (totalVol ? ' · ' + Math.round(totalVol) + ' ml total liquid' : '') + '</p></div>' +
+      '<div class="tableWrap"><table><thead><tr>' +
+      '<th>Ingredient</th><th>Amount</th><th>Preparation</th><th>Substitutions</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  // ---------------- combination flow ----------------
+  function flowHTML(r){
+    var combos = r.combinations || [];
+    var ings = r.ingredients || [];
+    var eqMap = {}; (r.equipment || []).forEach(function(e){ eqMap[e.id] = e; });
+    if (!combos.length && !ings.length) return '<div class="empty">No ingredients or combinations to visualise.</div>';
+
+    var used = {};
+    combos.forEach(function(c){ (c.inputs || []).forEach(function(i){ if (i.ref_type === "ingredient") used[i.ref_id] = true; }); });
+
+    var nodes = {}; // key -> {key,type,layer,title,sub,optional,badge}
+    ings.forEach(function(ing, idx){
+      nodes["i:" + ing.id] = {
+        key: "i:" + ing.id, type: "ingredient", layer: 0, ord: idx,
+        title: ing.name,
+        sub: (ing.quantity && ing.quantity.value != null) ? ing.quantity.value + " " + (ing.quantity.unit || "") : (ing.raw_text || ""),
+        optional: !!ing.optional,
+        badge: ing.optional ? "optional" : (used[ing.id] ? "" : "unused")
+      };
+    });
+    (r.sub_recipes || []).forEach(function(sr, idx){
+      nodes["s:" + sr.id] = { key: "s:" + sr.id, type: "sub", layer: 0, ord: 1000 + idx,
+        title: "Sub-recipe " + sr.recipe_id, sub: "scale ×" + (sr.scale_factor != null ? sr.scale_factor : 1) };
+    });
+    var comboMap = {}; combos.forEach(function(c){ comboMap[c.id] = c; });
+
+    // layer = 1 + max(layer of inputs)
+    var computing = {};
+    function layerOfCombo(c){
+      var key = "c:" + c.id;
+      if (nodes[key] && nodes[key].layer != null) return nodes[key].layer;
+      if (computing[key]) return 1;
+      computing[key] = true;
+      var maxL = 0;
+      (c.inputs || []).forEach(function(inp){
+        var sk = inp.ref_type === "ingredient" ? "i:" + inp.ref_id
+               : inp.ref_type === "combination_output" ? "c:" + inp.ref_id : "s:" + inp.ref_id;
+        if (inp.ref_type === "combination_output" && comboMap[inp.ref_id]) {
+          maxL = Math.max(maxL, layerOfCombo(comboMap[inp.ref_id]));
+        } else if (nodes[sk]) {
+          maxL = Math.max(maxL, nodes[sk].layer || 0);
+        }
+      });
+      delete computing[key];
+      return maxL + 1;
+    }
+    combos.forEach(function(c, idx){
+      var eq = eqMap[c.target_equipment_id];
+      nodes["c:" + c.id] = {
+        key: "c:" + c.id, type: "combo", layer: layerOfCombo(c), ord: idx,
+        title: c.output_label || ("→ " + c.method),
+        sub: c.method + (eq ? " · " + eq.name : ""),
+        badge: "", note: c.notes || ""
+      };
+    });
+
+    // group by layer
+    var layers = {};
+    Object.keys(nodes).forEach(function(k){
+      var n = nodes[k];
+      (layers[n.layer] = layers[n.layer] || []).push(n);
+    });
+    Object.keys(layers).forEach(function(l){
+      layers[l].sort(function(a, b){
+        var ta = a.type === "combo" ? 1 : 0, tb = b.type === "combo" ? 1 : 0;
+        return ta - tb || (a.ord - b.ord);
+      });
+    });
+
+    var layerKeys = Object.keys(layers).map(Number).sort(function(a, b){ return a - b; });
+    var cardW = 220, cardH = 64, gapX = 58, gapY = 16, padX = 14, padY = 14;
+    var maxLayerH = 0;
+    layerKeys.forEach(function(l){ maxLayerH = Math.max(maxLayerH, layers[l].length * (cardH + gapY) - gapY); });
+    var pos = {};
+    var maxLayer = layerKeys[layerKeys.length - 1] || 0;
+    var totalW = padX * 2 + (maxLayer + 1) * cardW + maxLayer * gapX;
+    var totalH = padY * 2 + maxLayerH;
+
+    layerKeys.forEach(function(l){
+      var colH = layers[l].length * (cardH + gapY) - gapY;
+      var y0 = padY + (maxLayerH - colH) / 2;
+      var x0 = padX + l * (cardW + gapX);
+      layers[l].forEach(function(n, i){
+        pos[n.key] = { x: x0, y: y0 + i * (cardH + gapY), layer: l };
+      });
+    });
+
+    // edges
+    var edges = [];
+    combos.forEach(function(c){
+      (c.inputs || []).forEach(function(inp){
+        var sk = inp.ref_type === "ingredient" ? "i:" + inp.ref_id
+               : inp.ref_type === "combination_output" ? "c:" + inp.ref_id : "s:" + inp.ref_id;
+        var tk = "c:" + c.id;
+        if (pos[sk] && pos[tk]) edges.push({ from: sk, to: tk, frac: inp.portion_fraction });
+      });
+    });
+
+    var svg = '<svg style="position:absolute;inset:0;pointer-events:none" width="' + totalW + '" height="' + totalH + '">' +
+      '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+      '<path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(148,163,184,.7)"/></marker></defs>' +
+      edges.map(function(e){
+        var a = pos[e.from], b = pos[e.to];
+        var x1 = a.x + cardW, y1 = a.y + cardH / 2;
+        var x2 = b.x, y2 = b.y + cardH / 2;
+        var dx = Math.max(26, (x2 - x1) * 0.5);
+        var d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+        return '<path d="' + d + '" fill="none" stroke="rgba(148,163,184,.55)" stroke-width="1.6" marker-end="url(#arr)"/>';
+      }).join("") + '</svg>';
+
+    var nodeHtml = Object.keys(nodes).map(function(k){
+      var n = nodes[k], p = pos[k];
+      var cls = "flowNode " + n.type + (n.optional ? " optional" : "");
+      var badge = n.badge ? '<span class="fnBadge' + (n.badge === "optional" || n.badge === "unused" ? " opt" : "") + '">' + esc(n.badge) + '</span>' : '';
+      return '<div class="' + cls + '" style="left:' + p.x + 'px;top:' + p.y + 'px" title="' + esc((n.title || "") + (n.note ? " — " + n.note : "")) + '">' +
+        badge +
+        '<div class="fnTitle">' + esc(n.title) + '</div>' +
+        '<div class="fnSub">' + esc(n.sub) + '</div>' +
+        '</div>';
+    }).join("");
+
+    return '<div class="secHead"><h2>Combination flow</h2><p>Ingredients → combinations → intermediate outputs → final result</p></div>' +
+      '<div class="flowScroll"><div class="flowInner" style="width:' + totalW + 'px;height:' + totalH + 'px">' +
+      svg + nodeHtml + '</div></div>';
+  }
+
+  // ---------------- equipment ----------------
+  function equipmentHTML(r){
+    var eq = r.equipment || [];
+    if (!eq.length) return '<div class="empty">This recipe lists no equipment.</div>';
+    var usage = {};
+    function addUsage(id, label){
+      if (!id) return;
+      (usage[id] = usage[id] || []).push(label);
+    }
+    (r.steps || []).forEach(function(s){
+      (s.actions || []).forEach(function(a){
+        addUsage(a.equipment_id, "Step " + s.order);
+      });
+    });
+    (r.combinations || []).forEach(function(c){
+      addUsage(c.target_equipment_id, "combo “" + (c.output_label || c.method) + "”");
+    });
+    var groups = { vessel: [], heat_source: [], appliance: [], tool: [], other: [] };
+    eq.forEach(function(e){ (groups[e.category] || groups.other).push(e); });
+    var labels = { vessel: "Vessels", heat_source: "Heat sources", appliance: "Appliances", tool: "Tools", other: "Other" };
+    var html = '<div class="secHead"><h2>Equipment</h2><p>' + eq.length + ' items</p></div>';
+    Object.keys(groups).forEach(function(g){
+      if (!groups[g].length) return;
+      html += '<div class="eqGroup"><div class="eqGroupTitle">' + labels[g] + '</div><div class="eqGrid">' +
+        groups[g].map(function(e){
+          var meta = [];
+          if (e.capacity_ml != null) meta.push(e.capacity_ml >= 1000 ? (e.capacity_ml / 1000) + " L" : e.capacity_ml + " ml");
+          if (e.capacity_count != null) meta.push(e.capacity_count + " slots");
+          if (e.optional) meta.push("optional");
+          var uses = (usage[e.id] || []).filter(function(v, i, a){ return a.indexOf(v) === i; });
+          return '<div class="eqCard' + (e.optional ? " optional" : "") + '">' +
+            '<div class="eqName">' + esc(e.name) + '</div>' +
+            '<div class="eqMeta">' + esc(meta.join(" · ") || g) + '</div>' +
+            (uses.length ? '<div class="eqUse">Used in: ' + esc(uses.join(", ")) + '</div>' : '<div class="eqUse" style="color:var(--dim)">Not referenced</div>') +
+            '</div>';
+        }).join("") + '</div></div>';
+    });
+    return html;
+  }
+
+  // ---------------- json ----------------
+  function jsonHTML(r){
+    return '<div class="secHead"><h2>Raw JSON</h2><p>' + esc((JSON.stringify(r).length / 1024).toFixed(1)) + ' KB</p></div>' +
+      '<pre class="jsonBox">' + esc(JSON.stringify(r, null, 2)) + '</pre>';
+  }
+
+  // ---------------- render ----------------
+  function render(){
+    var r = state.recipes[state.current];
+    if (!r) {
+      view.innerHTML = '<div class="empty">No recipe loaded. Use "Open JSON…" or drop a recipe file onto this page.</div>';
+      return;
+    }
+    var tab = state.tab;
+    var body;
+    if (tab === "timeline") body = timelineHTML(r);
+    else if (tab === "steps") body = stepsHTML(r);
+    else if (tab === "ingredients") body = ingredientsHTML(r);
+    else if (tab === "flow") body = flowHTML(r);
+    else if (tab === "equipment") body = equipmentHTML(r);
+    else body = jsonHTML(r);
+
+    view.innerHTML = heroHTML(r) + tabsHTML(r) + '<div id="tabBody">' + body + '</div>';
+  }
+  function refreshSelect(){
+    selectEl.innerHTML = state.recipes.map(function(r, i){
+      return '<option value="' + i + '">' + esc(r.title || ("Recipe " + (i + 1))) + '</option>';
+    }).join("");
+    if (selectEl.options.length) selectEl.value = String(state.current);
+    else selectEl.innerHTML = '<option value="">No recipes</option>';
+  }
+
+  // ---------------- loading ----------------
+  function addRecipe(obj, source){
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("not a recipe object");
+    if (!obj.title && !Array.isArray(obj.steps)) throw new Error("missing title and steps");
+    if (!Array.isArray(obj.steps)) obj.steps = [];
+    var existing = state.recipes.findIndex(function(r){ return (r.id && obj.id && r.id === obj.id) || r.title === obj.title; });
+    if (existing >= 0) {
+      state.recipes[existing] = obj;
+      state.current = existing;
+    } else {
+      state.recipes.push(obj);
+      state.sources.push(source || "file");
+      state.current = state.recipes.length - 1;
+    }
+    refreshSelect();
+    render();
+  }
+  function readFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var loaded = 0, errors = [];
+    files.forEach(function(f){
+      var reader = new FileReader();
+      reader.onload = function(){
+        try {
+          var data = JSON.parse(reader.result);
+          var list = Array.isArray(data) ? data : [data];
+          list.forEach(function(obj){ addRecipe(obj, f.name); loaded++; });
+        } catch (err) {
+          errors.push(f.name + ": " + err.message);
+        }
+        if (!errors.length && loaded) toast("Loaded " + loaded + " recipe" + (loaded > 1 ? "s" : ""));
+        else if (errors.length) toast("Could not load " + errors.join("; "), true);
+      };
+      reader.onerror = function(){ toast("Failed to read " + f.name, true); };
+      reader.readAsText(f);
+    });
+  }
+
+  // ---------------- events ----------------
+  selectEl.addEventListener("change", function(){
+    state.current = Number(selectEl.value) || 0;
+    render();
+  });
+  fileInput.addEventListener("change", function(){
+    readFiles(fileInput.files);
+    fileInput.value = "";
+  });
+  view.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tab]");
+    if (!btn) return;
+    state.tab = btn.getAttribute("data-tab");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  var dragDepth = 0;
+  window.addEventListener("dragenter", function(e){ e.preventDefault(); dragDepth++; overlay.classList.add("on"); });
+  window.addEventListener("dragover", function(e){ e.preventDefault(); });
+  window.addEventListener("dragleave", function(e){ dragDepth--; if (dragDepth <= 0) { dragDepth = 0; overlay.classList.remove("on"); } });
+  window.addEventListener("drop", function(e){
+    e.preventDefault(); dragDepth = 0; overlay.classList.remove("on");
+    readFiles(e.dataTransfer && e.dataTransfer.files);
+  });
+
+  // ---------------- boot ----------------
+  try {
+    var embedded = JSON.parse(document.getElementById("embedded-recipes").textContent || "[]");
+    var list = Array.isArray(embedded) ? embedded : [embedded];
+    list.forEach(function(obj){
+      state.recipes.push(obj);
+      state.sources.push("built-in sample");
+    });
+  } catch (err) { /* embedded data optional */ }
+  refreshSelect();
+  render();
+})();
+</script>
+</body>
+</html>

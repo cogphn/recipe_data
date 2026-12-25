@@ -1,0 +1,448 @@
+{
+  "id": "9d0ce1c2-b46b-42a1-b87c-5ee71969811f",
+  "version": "1.0.0",
+  "title": "Char Siu Pork Tenderloin",
+  "description": "Using unagi sauce in place of traditional maltose or honey gives this glaze a rich, savory sweetness and a glossy finish. Because pork tenderloin is very lean compared to the traditional pork shoulder, it cooks much faster and benefits from a slightly shorter marinating time so the lemon juice doesn't turn the exterior mushy.",
+  "notes": "Air fryer option: Cook the marinated tenderloin in an air fryer at 390°F (200°C) for about 12–15 minutes, flipping halfway and brushing with the reserved glaze during the last 2–3 minutes. Balancing the flavor: Drizzle a tiny bit more unagi sauce over the sliced pork right before serving for a more traditional sweet-and-salty char siu finish.",
+  "allergens": [
+    "soy",
+    "wheat",
+    "fish"
+  ],
+  "classification": {
+    "cuisines": [
+      "Chinese",
+      "Cantonese-inspired"
+    ],
+    "courses": [
+      "main"
+    ],
+    "difficulty": "easy"
+  },
+  "yield": {
+    "quantity": 4,
+    "unit": "servings",
+    "unit_system": "count",
+    "scalable": true
+  },
+  "timing": {
+    "lead_time_duration": "PT4H",
+    "prep_duration": "PT10M",
+    "cook_duration": "PT28M",
+    "rest_duration": "PT10M",
+    "total_duration": "PT4H48M",
+    "active_minutes": 18,
+    "passive_minutes": 270
+  },
+  "equipment": [
+    {
+      "id": "eq_bowl_mix",
+      "name": "Mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_bowl_small",
+      "name": "Small bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_ziptop_bag",
+      "name": "Zip-top bag or shallow dish",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_oven",
+      "name": "Oven",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_baking_sheet",
+      "name": "Foil-lined baking sheet",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_wire_rack",
+      "name": "Wire rack",
+      "category": "tool",
+      "optional": true
+    },
+    {
+      "id": "eq_brush",
+      "name": "Basting brush",
+      "category": "tool"
+    },
+    {
+      "id": "eq_cutting_board",
+      "name": "Cutting board",
+      "category": "tool"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_pork_tenderloin",
+      "name": "pork tenderloin",
+      "raw_text": "1–1.5 lbs (450–680 g) pork tenderloin (silver skin trimmed)",
+      "quantity": {
+        "min_value": 450,
+        "max_value": 680,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": [
+        "silver skin trimmed"
+      ],
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_unagi_sauce",
+      "name": "unagi sauce",
+      "raw_text": "3 tbsp unagi sauce (plus extra for basting/glazing at the end)",
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_hoisin_sauce",
+      "name": "hoisin sauce",
+      "raw_text": "2 tbsp hoisin sauce",
+      "quantity": {
+        "value": 2,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_soy_sauce",
+      "name": "soy sauce",
+      "raw_text": "1½ tbsp soy sauce",
+      "quantity": {
+        "value": 1.5,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_lemon_juice",
+      "name": "lemon juice",
+      "raw_text": "1 tbsp freshly squeezed lemon juice",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "freshly squeezed"
+      ],
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_ginger",
+      "name": "fresh ginger",
+      "raw_text": "1 tbsp fresh ginger, finely grated (or ½ tsp ground ginger)",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "finely grated"
+      ],
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "ground ginger",
+          "quantity": {
+            "value": 0.5,
+            "unit": "tsp",
+            "unit_system": "imperial"
+          },
+          "ratio": 0.167,
+          "notes": "1/2 tsp ground ginger in place of 1 tbsp fresh grated ginger"
+        }
+      ]
+    },
+    {
+      "id": "ing_garlic_powder",
+      "name": "garlic powder",
+      "raw_text": "1 tsp garlic spice (garlic powder)",
+      "quantity": {
+        "value": 1,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_cinnamon",
+      "name": "cinnamon",
+      "raw_text": "¼ tsp cinnamon",
+      "quantity": {
+        "value": 0.25,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_marinade",
+      "step_id": "st_make_marinade",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_mix",
+      "method": "whisk",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_unagi_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_hoisin_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_soy_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_lemon_juice"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_ginger"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_garlic_powder"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_cinnamon"
+        }
+      ],
+      "output_label": "char siu marinade"
+    },
+    {
+      "id": "comb_marinated_pork",
+      "step_id": "st_marinate_pork",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_ziptop_bag",
+      "method": "marinate",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_pork_tenderloin"
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinade",
+          "portion_fraction": 0.75,
+          "note": "Remainder reserved for glazing"
+        }
+      ],
+      "output_label": "marinated pork tenderloin"
+    },
+    {
+      "id": "comb_glazed_pork",
+      "step_id": "st_glaze_and_char",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_baking_sheet",
+      "method": "top",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinated_pork"
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinade",
+          "portion_fraction": 0.25,
+          "note": "Reserved clean marinade (about 2 tbsp)"
+        }
+      ],
+      "output_label": "glazed pork tenderloin"
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_make_marinade",
+      "order": 1,
+      "phase": "prep",
+      "instruction": "In a bowl, whisk together the unagi sauce, hoisin sauce, soy sauce, lemon juice, grated ginger, garlic powder, and cinnamon until smooth. Reserve about 2 tablespoons of the mixture in a separate small bowl to use as a fresh glaze at the end.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_bowl_mix",
+          "combination_id": "comb_marinade"
+        },
+        {
+          "verb": "portion",
+          "equipment_id": "eq_bowl_small"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "st_marinate_pork",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": [
+        "st_make_marinade"
+      ],
+      "instruction": "Place the trimmed pork tenderloin in a zip-top bag or shallow dish and pour the remaining marinade over it, turning to coat evenly. Seal and refrigerate for 2 to 4 hours (avoid going overnight, as the acid in the lemon juice will start breaking down the tenderloin's texture).",
+      "actions": [
+        {
+          "verb": "marinate",
+          "equipment_id": "eq_ziptop_bag",
+          "combination_id": "comb_marinated_pork"
+        },
+        {
+          "verb": "chill",
+          "equipment_id": "eq_ziptop_bag"
+        }
+      ],
+      "duration": {
+        "min_seconds": 7200,
+        "max_seconds": 14400,
+        "mode": "passive",
+        "timer_label": "Marinate pork"
+      }
+    },
+    {
+      "id": "st_prep_oven",
+      "order": 3,
+      "phase": "mise_en_place",
+      "instruction": "Preheat your oven to 425°F (220°C). Line a baking sheet with foil for easy cleanup (the sugars in the unagi and hoisin sauces will caramelize and stick), and place a wire rack on top if you have one.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 425,
+            "unit": "F"
+          }
+        },
+        {
+          "verb": "line",
+          "equipment_id": "eq_baking_sheet"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_roast",
+      "order": 4,
+      "phase": "cook",
+      "depends_on": [
+        "st_marinate_pork",
+        "st_prep_oven"
+      ],
+      "instruction": "Remove the pork from the marinade (discard the used marinade). Place it on the rack or lined sheet and roast for 18–22 minutes, turning halfway through. Aim for an internal temperature of 145°F (63°C) at the thickest part.",
+      "actions": [
+        {
+          "verb": "roast",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 425,
+            "unit": "F"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 1080,
+        "max_seconds": 1320,
+        "mode": "attended_interval",
+        "timer_label": "Roast pork tenderloin"
+      },
+      "sensory_cues": [
+        {
+          "sense": "temperature",
+          "description": "internal temperature of 145°F (63°C) at the thickest part"
+        }
+      ]
+    },
+    {
+      "id": "st_glaze_and_char",
+      "order": 5,
+      "phase": "finish",
+      "depends_on": [
+        "st_roast"
+      ],
+      "instruction": "Brush the reserved clean marinade all over the pork. Switch the oven to broil (high) and broil for 2–3 minutes per side until the glaze is bubbly and lightly charred at the edges. Watch it closely so the unagi sauce doesn't burn.",
+      "actions": [
+        {
+          "verb": "glaze",
+          "equipment_id": "eq_brush",
+          "combination_id": "comb_glazed_pork"
+        },
+        {
+          "verb": "broil",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "heat_level": "high"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 240,
+        "max_seconds": 360,
+        "mode": "active",
+        "timer_label": "Broil glazed pork"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "glaze is bubbly and lightly charred at the edges"
+        }
+      ]
+    },
+    {
+      "id": "st_rest_and_slice",
+      "order": 6,
+      "phase": "rest",
+      "depends_on": [
+        "st_glaze_and_char"
+      ],
+      "instruction": "Transfer the pork to a cutting board and let it rest for 5–10 minutes so the juices redistribute. Slice into medallions on a slight bias and serve.",
+      "actions": [
+        {
+          "verb": "rest",
+          "equipment_id": "eq_cutting_board"
+        },
+        {
+          "verb": "slice",
+          "equipment_id": "eq_cutting_board"
+        },
+        {
+          "verb": "serve"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 600,
+        "mode": "passive",
+        "timer_label": "Rest pork before slicing"
+      }
+    }
+  ]
+}

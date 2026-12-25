@@ -1,0 +1,538 @@
+{
+  "id": "a5cd3278-456a-44c6-b2bc-57b00494008d",
+  "version": "1.2.0",
+  "title": "Blueberry Muffins",
+  "description": "Tender, buttermilk-style blueberry muffins with a high, domed top. A hot initial bake sets the rise, then the oven is lowered so the berries stay juicy and the crumb stays moist. Makes 12 standard muffins.",
+  "classification": {
+    "cuisines": ["american"],
+    "courses": ["breakfast", "snack", "dessert"],
+    "dietary_tags": ["vegetarian"],
+    "difficulty": "easy"
+  },
+  "yield": {
+    "quantity": 12,
+    "unit": "muffins",
+    "serving_weight_grams": 95,
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT15M",
+    "cook_duration": "PT22M",
+    "rest_duration": "PT10M",
+    "total_duration": "PT45M",
+    "active_minutes": 15,
+    "passive_minutes": 30
+  },
+  "equipment": [
+    {
+      "id": "eq_oven",
+      "name": "Oven",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_muffin_tin",
+      "name": "12-cup standard muffin tin",
+      "category": "vessel",
+      "capacity_ml": 1440
+    },
+    {
+      "id": "eq_paper_liners",
+      "name": "Paper muffin liners (12)",
+      "category": "tool"
+    },
+    {
+      "id": "eq_bowl_large",
+      "name": "Large mixing bowl",
+      "category": "vessel",
+      "capacity_ml": 3000
+    },
+    {
+      "id": "eq_bowl_medium",
+      "name": "Medium mixing bowl",
+      "category": "vessel",
+      "capacity_ml": 2000
+    },
+    {
+      "id": "eq_saucepan",
+      "name": "Small saucepan",
+      "category": "vessel",
+      "capacity_ml": 1000
+    },
+    {
+      "id": "eq_whisk",
+      "name": "Balloon whisk",
+      "category": "tool"
+    },
+    {
+      "id": "eq_spatula",
+      "name": "Silicone spatula",
+      "category": "tool"
+    },
+    {
+      "id": "eq_scoop",
+      "name": "Ice-cream scoop (3 tbsp)",
+      "category": "tool",
+      "optional": true
+    },
+    {
+      "id": "eq_skewer",
+      "name": "Wooden skewer or toothpick",
+      "category": "tool"
+    },
+    {
+      "id": "eq_cooling_rack",
+      "name": "Wire cooling rack",
+      "category": "tool"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_flour",
+      "canonical_id": "usda:20081",
+      "name": "All-purpose flour",
+      "raw_text": "280 g (2 1/4 cups) all-purpose flour",
+      "quantity": {
+        "value": 280,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "state": "room_temperature"
+    },
+    {
+      "id": "ing_sugar",
+      "canonical_id": "usda:19335",
+      "name": "Granulated sugar",
+      "raw_text": "150 g (3/4 cup) granulated sugar",
+      "quantity": {
+        "value": 150,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_baking_powder",
+      "canonical_id": "usda:18369",
+      "name": "Baking powder",
+      "raw_text": "2 tsp baking powder",
+      "quantity": {
+        "value": 8,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_salt",
+      "canonical_id": "usda:2047",
+      "name": "Fine sea salt",
+      "raw_text": "1/2 tsp fine sea salt",
+      "quantity": {
+        "value": 3,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_butter",
+      "canonical_id": "usda:1001",
+      "name": "Unsalted butter",
+      "raw_text": "85 g (6 tbsp) unsalted butter, melted and cooled",
+      "quantity": {
+        "value": 85,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "state": "melted"
+    },
+    {
+      "id": "ing_eggs",
+      "canonical_id": "usda:1123",
+      "name": "Eggs",
+      "raw_text": "2 large eggs, at room temperature",
+      "quantity": {
+        "value": 2,
+        "unit": "unit",
+        "unit_system": "count"
+      },
+      "state": "room_temperature"
+    },
+    {
+      "id": "ing_milk",
+      "canonical_id": "usda:1077",
+      "name": "Whole milk",
+      "raw_text": "180 ml (3/4 cup) whole milk, at room temperature",
+      "quantity": {
+        "value": 180,
+        "unit": "ml",
+        "unit_system": "metric"
+      },
+      "state": "room_temperature"
+    },
+    {
+      "id": "ing_vanilla",
+      "canonical_id": "usda:2050",
+      "name": "Vanilla extract",
+      "raw_text": "2 tsp vanilla extract",
+      "quantity": {
+        "value": 10,
+        "unit": "ml",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_blueberries",
+      "canonical_id": "usda:9050",
+      "name": "Fresh blueberries",
+      "raw_text": "200 g (about 1 1/3 cups) fresh blueberries",
+      "quantity": {
+        "value": 200,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": ["picked over", "dried"],
+      "state": "room_temperature",
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "ingredient_ref": "ing_frozen_blueberries",
+          "ratio": 1.0,
+          "notes": "Do not thaw; toss with 1 tbsp of the flour and fold in frozen, adding 2-3 minutes to the bake."
+        }
+      ]
+    },
+    {
+      "id": "ing_frozen_blueberries",
+      "canonical_id": "usda:9051",
+      "name": "Frozen blueberries",
+      "raw_text": "200 g frozen blueberries (substitute for fresh; does not appear on the shopping list unless used)",
+      "quantity": {
+        "value": 200,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "optional": true,
+      "state": "chilled"
+    },
+    {
+      "id": "ing_lemon_zest",
+      "canonical_id": "usda:9152",
+      "name": "Lemon zest",
+      "raw_text": "1 tsp finely grated lemon zest (about 1 lemon)",
+      "quantity": {
+        "value": 5,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": ["finely grated"],
+      "scaling_policy": "sublinear"
+    },
+    {
+      "id": "ing_coarse_sugar",
+      "canonical_id": "usda:19364",
+      "name": "Coarse turbinado sugar",
+      "raw_text": "1 tbsp coarse turbinado sugar, for topping (optional)",
+      "quantity": {
+        "value": 12,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "optional": true
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_dry",
+      "step_id": "st_whisk_dry",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_large",
+      "method": "whisk",
+      "addition_style": "all_at_once",
+      "inputs": [
+        { "ref_type": "ingredient", "ref_id": "ing_flour", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_sugar", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_baking_powder", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_salt", "portion_fraction": 1 }
+      ],
+      "output_label": "dry mix",
+      "notes": "Whisk 30 seconds so the baking powder and salt are evenly dispersed."
+    },
+    {
+      "id": "comb_wet",
+      "step_id": "st_whisk_wet",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_medium",
+      "method": "whisk",
+      "addition_style": "slow_stream",
+      "inputs": [
+        { "ref_type": "ingredient", "ref_id": "ing_eggs", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_milk", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_butter", "portion_fraction": 1, "note": "Stream in while whisking so the warm butter does not cook the egg." },
+        { "ref_type": "ingredient", "ref_id": "ing_vanilla", "portion_fraction": 1 }
+      ],
+      "output_label": "wet mix"
+    },
+    {
+      "id": "comb_batter",
+      "step_id": "st_fold_batter",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_large",
+      "method": "fold",
+      "addition_style": "in_batches",
+      "inputs": [
+        { "ref_type": "combination_output", "ref_id": "comb_wet", "portion_fraction": 1 },
+        { "ref_type": "combination_output", "ref_id": "comb_dry", "portion_fraction": 1 }
+      ],
+      "output_label": "muffin batter",
+      "notes": "Add the wet mix to the dry in two or three additions, folding only until no dry flour remains; a few lumps are fine and over-mixing makes the muffins tough."
+    },
+    {
+      "id": "comb_berries",
+      "step_id": "st_fold_berries",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_large",
+      "method": "fold",
+      "addition_style": "all_at_once",
+      "inputs": [
+        { "ref_type": "combination_output", "ref_id": "comb_batter", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_blueberries", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_lemon_zest", "portion_fraction": 1 }
+      ],
+      "output_label": "blueberry muffin batter",
+      "notes": "Use a light hand: 3 to 4 folds, just enough to distribute the berries without crushing them."
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_preheat",
+      "order": 1,
+      "phase": "mise_en_place",
+      "parallel_group": null,
+      "instruction": "Position a rack in the middle of the oven and preheat to 220 C (425 F). Line all 12 cups of the muffin tin with paper liners.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_oven",
+          "temperature": { "value": 220, "unit": "C" }
+        },
+        {
+          "verb": "line",
+          "equipment_id": "eq_muffin_tin"
+        }
+      ],
+      "duration": {
+        "min_seconds": 600,
+        "max_seconds": 900,
+        "mode": "passive",
+        "timer_label": "oven preheat"
+      },
+      "sensory_cues": [
+        { "sense": "temperature", "description": "Oven fully reaches 220 C before the batter goes in." }
+      ]
+    },
+    {
+      "id": "st_melt_butter",
+      "order": 2,
+      "phase": "prep",
+      "parallel_group": "g_prep",
+      "depends_on": ["st_preheat"],
+      "instruction": "Melt the butter in a small saucepan over low heat, swirling until no solids remain. Remove from the heat and let it cool until just warm to the touch, about 5 minutes.",
+      "actions": [
+        {
+          "verb": "melt",
+          "equipment_id": "eq_saucepan",
+          "temperature": { "heat_level": "low" }
+        }
+      ],
+      "duration": {
+        "min_seconds": 180,
+        "max_seconds": 420,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "Butter is fully liquid and golden; stop before it browns or the milk solids darken." }
+      ]
+    },
+    {
+      "id": "st_whisk_dry",
+      "order": 3,
+      "phase": "prep",
+      "parallel_group": "g_prep",
+      "depends_on": ["st_preheat"],
+      "instruction": "In the large bowl, whisk together the flour, sugar, baking powder, and salt for about 30 seconds until evenly combined.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_whisk"
+        }
+      ],
+      "duration": {
+        "min_seconds": 30,
+        "max_seconds": 45,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "No streaks of baking powder remain; the mixture looks uniform." }
+      ]
+    },
+    {
+      "id": "st_whisk_wet",
+      "order": 4,
+      "phase": "prep",
+      "parallel_group": "g_prep",
+      "depends_on": ["st_melt_butter"],
+      "instruction": "In the medium bowl, whisk the eggs until smooth, then stream in the milk, warm melted butter, and vanilla while whisking constantly until fully emulsified.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_whisk"
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 90,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "Wet mix is a uniform pale yellow with no floating ribbons of butter." }
+      ]
+    },
+    {
+      "id": "st_fold_batter",
+      "order": 5,
+      "phase": "prep",
+      "parallel_group": null,
+      "depends_on": ["st_whisk_dry", "st_whisk_wet"],
+      "instruction": "Pour the wet mix over the dry mix in two or three additions, folding with the spatula after each until the flour is just hydrated. A few small lumps are fine.",
+      "actions": [
+        {
+          "verb": "fold",
+          "equipment_id": "eq_spatula"
+        }
+      ],
+      "duration": {
+        "min_seconds": 45,
+        "max_seconds": 90,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "texture", "description": "Batter is thick and scoopable, not runny; the spatula leaves soft folds." },
+        { "sense": "visual", "description": "No dry flour pockets remain." }
+      ]
+    },
+    {
+      "id": "st_fold_berries",
+      "order": 6,
+      "phase": "prep",
+      "parallel_group": null,
+      "depends_on": ["st_fold_batter"],
+      "instruction": "Add the blueberries and lemon zest and fold them in with just 3 or 4 strokes, distributing them evenly while keeping them mostly intact.",
+      "actions": [
+        {
+          "verb": "fold",
+          "equipment_id": "eq_spatula"
+        }
+      ],
+      "duration": {
+        "min_seconds": 15,
+        "max_seconds": 30,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "Berries are coated, mostly whole, and not streaking the batter purple." }
+      ]
+    },
+    {
+      "id": "st_scoop",
+      "order": 7,
+      "phase": "prep",
+      "parallel_group": null,
+      "depends_on": ["st_fold_berries"],
+      "instruction": "Divide the batter among the 12 lined cups, filling each about three-quarters full (a level 3-tbsp scoop per cup). If using, sprinkle the coarse sugar evenly over the tops.",
+      "actions": [
+        {
+          "verb": "portion",
+          "equipment_id": "eq_scoop"
+        }
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 180,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "All 12 cups are evenly filled to about three-quarters with no cup more than full." }
+      ]
+    },
+    {
+      "id": "st_bake",
+      "order": 8,
+      "phase": "cook",
+      "parallel_group": null,
+      "depends_on": ["st_scoop"],
+      "instruction": "Bake at 220 C (425 F) for 5 minutes, then reduce the oven to 190 C (375 F) and bake 15 to 17 minutes more, until the tops are domed and golden and a skewer inserted into the center comes out with at most a few moist crumbs.",
+      "actions": [
+        {
+          "verb": "bake",
+          "equipment_id": "eq_oven",
+          "temperature": { "value": 220, "unit": "C" }
+        },
+        {
+          "verb": "bake",
+          "equipment_id": "eq_oven",
+          "temperature": { "value": 190, "unit": "C" }
+        }
+      ],
+      "duration": {
+        "min_seconds": 1200,
+        "max_seconds": 1320,
+        "mode": "attended_interval",
+        "timer_label": "5 min at 220 C, then 15-17 min at 190 C"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "Tops are domed and golden brown and no longer look wet or shiny in the center." },
+        { "sense": "texture", "description": "A skewer in the center comes out clean or with moist crumbs, not wet batter." },
+        { "sense": "aroma", "description": "Sweet vanilla and cooked berry aroma fills the kitchen." }
+      ]
+    },
+    {
+      "id": "st_rest",
+      "order": 9,
+      "phase": "rest",
+      "parallel_group": null,
+      "depends_on": ["st_bake"],
+      "instruction": "Let the muffins rest in the tin for 5 minutes so the crumb sets.",
+      "actions": [],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "passive",
+        "timer_label": "rest in tin"
+      },
+      "sensory_cues": [
+        { "sense": "visual", "description": "Muffin tops have settled slightly and pull away from the liners at the edges." }
+      ]
+    },
+    {
+      "id": "st_cool",
+      "order": 10,
+      "phase": "finish",
+      "parallel_group": null,
+      "depends_on": ["st_rest"],
+      "instruction": "Transfer the muffins to the wire rack and cool at least 10 minutes before eating; they are best served warm the same day.",
+      "actions": [
+        {
+          "verb": "cool",
+          "equipment_id": "eq_cooling_rack"
+        }
+      ],
+      "duration": {
+        "min_seconds": 600,
+        "max_seconds": 900,
+        "mode": "passive",
+        "timer_label": "cool on rack"
+      },
+      "sensory_cues": [
+        { "sense": "texture", "description": "Muffins feel set on the sides and hold their shape when lifted." }
+      ]
+    }
+  ]
+}

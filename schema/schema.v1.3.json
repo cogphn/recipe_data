@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/recipe.v1.3.json",
+  "title": "Recipe",
+  "type": "object",
+  "required": ["id", "title", "yield", "timing", "ingredients", "steps"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Revision of this recipe document (semantic version), independent of the schema version named in $id."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "notes": { "type": "string" },
+    "storage": { "type": "string", "description": "How to store leftovers and how long they keep." },
+    "image": { "type": "string", "format": "uri" },
+    "allergens": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "author": { "type": "string", "minLength": 1 }
+      },
+      "anyOf": [{ "required": ["name"] }, { "required": ["url"] }],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "cuisines": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "courses": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "dietary_tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] }
+      },
+      "additionalProperties": false
+    },
+    "yield": {
+      "type": "object",
+      "required": ["quantity", "unit"],
+      "properties": {
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "examples": ["servings", "muffins", "loaves", "grams"] },
+        "unit_system": { "type": "string", "enum": ["metric", "imperial", "count", "custom"] },
+        "serving_weight_grams": { "type": "number", "exclusiveMinimum": 0 },
+        "scalable": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "required": ["total_duration"],
+      "description": "Summary timings as ISO 8601 durations. Per-step timings in steps[].duration are the authoritative seconds values; these should agree with them.",
+      "properties": {
+        "lead_time_duration": {
+          "$ref": "#/$defs/iso_duration",
+          "description": "Passive advance time such as overnight soaking, brining, or chilling.",
+          "examples": ["PT12H"]
+        },
+        "prep_duration": { "$ref": "#/$defs/iso_duration", "examples": ["PT20M"] },
+        "cook_duration": { "$ref": "#/$defs/iso_duration", "examples": ["PT45M"] },
+        "rest_duration": { "$ref": "#/$defs/iso_duration", "examples": ["PT10M"] },
+        "total_duration": { "$ref": "#/$defs/iso_duration", "examples": ["PT1H15M"] },
+        "active_minutes": { "type": "number", "minimum": 0 },
+        "passive_minutes": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "enum": ["vessel", "heat_source", "tool", "appliance"] },
+          "capacity_ml": { "type": "number", "exclusiveMinimum": 0 },
+          "capacity_count": { "type": "integer", "minimum": 1, "description": "Slot or piece count, e.g. 12 for a 12-cup muffin tin." },
+          "optional": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "raw_text"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "canonical_id": { "type": "string", "minLength": 1, "description": "Catalog/ontology ID for nutrition & substitution lookup" },
+          "name": { "type": "string", "minLength": 1 },
+          "raw_text": { "type": "string", "minLength": 1 },
+          "quantity": { "$ref": "#/$defs/quantity" },
+          "preparation": { "type": "array", "items": { "type": "string", "minLength": 1 }, "examples": [["finely diced", "rinsed"]] },
+          "state": { "type": "string", "minLength": 1, "examples": ["chilled", "room_temperature", "melted"] },
+          "optional": { "type": "boolean", "default": false },
+          "scaling_policy": {
+            "type": "string",
+            "enum": ["linear", "sublinear", "discrete_round", "fixed", "to_taste"],
+            "default": "linear"
+          },
+          "substitutions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ratio"],
+              "properties": {
+                "ingredient_ref": { "$ref": "#/$defs/id", "description": "Reference to another declared ingredient." },
+                "name": { "type": "string", "minLength": 1, "description": "Inline alternative not declared in the ingredients list." },
+                "quantity": { "$ref": "#/$defs/quantity" },
+                "ratio": { "type": "number", "exclusiveMinimum": 0 },
+                "notes": { "type": "string", "minLength": 1 }
+              },
+              "anyOf": [
+                { "required": ["ingredient_ref"], "not": { "required": ["name"] } },
+                { "required": ["name"], "not": { "required": ["ingredient_ref"] } }
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sub_recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "recipe_id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "recipe_id": { "$ref": "#/$defs/id" },
+          "scale_factor": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+          "required_before_step_id": { "$ref": "#/$defs/id" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "combinations": {
+      "type": "array",
+      "description": "Explicitly captures when, where, and how ingredients/intermediates join.",
+      "items": {
+        "type": "object",
+        "required": ["id", "step_id", "target_equipment_id", "method", "inputs"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "step_id": { "$ref": "#/$defs/id" },
+          "timing_relation": {
+            "type": "string",
+            "enum": ["at_start", "during", "at_end", "staged"],
+            "default": "at_start"
+          },
+          "offset_seconds": { "type": "integer", "minimum": 0 },
+          "target_equipment_id": { "$ref": "#/$defs/id" },
+          "method": { "$ref": "#/$defs/combination_method" },
+          "medium": { "$ref": "#/$defs/medium" },
+          "addition_style": {
+            "type": "string",
+            "enum": ["all_at_once", "in_batches", "slow_stream", "gradual_dusting"]
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/combination_input" }
+          },
+          "output_label": { "type": "string", "minLength": 1, "examples": ["roux", "pan sauce", "batter", "fried bara"] },
+          "notes": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "instruction"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "order": { "type": "integer", "minimum": 1 },
+          "phase": {
+            "type": "string",
+            "enum": ["mise_en_place", "prep", "cook", "finish", "rest", "plate"]
+          },
+          "parallel_group": { "type": ["string", "null"], "minLength": 1 },
+          "depends_on": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" },
+            "uniqueItems": true
+          },
+          "instruction": { "type": "string", "minLength": 1 },
+          "actions": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/action" }
+          },
+          "duration": { "$ref": "#/$defs/duration_range" },
+          "sensory_cues": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/sensory_cue" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Lowercase snake_case identifier, conventionally prefixed ing_, eq_, st_, comb_."
+    },
+    "iso_duration": {
+      "type": "string",
+      "pattern": "^P(?=\\d|T\\d)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+    },
+    "combination_method": {
+      "type": "string",
+      "enum": [
+        "fold", "whisk", "stir", "cream", "blend", "saute", "shallow_fry", "deep_fry",
+        "simmer", "boil", "steam", "bake", "deglaze", "emulsify", "marinate", "soak",
+        "layer", "top", "knead", "steep", "pour", "toss"
+      ]
+    },
+    "temperature": {
+      "type": "object",
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string", "enum": ["C", "F"] },
+        "heat_level": { "type": "string", "enum": ["low", "medium_low", "medium", "medium_high", "high"] }
+      },
+      "anyOf": [
+        { "required": ["value", "unit"] },
+        { "required": ["heat_level"] }
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "description": "Either an exact value or a min/max range, always with a unit and unit system.",
+      "required": ["unit", "unit_system"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "min_value": { "type": "number", "minimum": 0 },
+        "max_value": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "examples": ["g", "ml", "tbsp", "tsp", "clove", "unit"] },
+        "unit_system": { "type": "string", "enum": ["metric", "imperial", "count", "custom"] }
+      },
+      "oneOf": [
+        {
+          "required": ["value"],
+          "not": { "anyOf": [{ "required": ["min_value"] }, { "required": ["max_value"] }] }
+        },
+        {
+          "required": ["min_value", "max_value"],
+          "not": { "required": ["value"] }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "quantity_override": {
+      "type": "object",
+      "description": "Explicit stage amount (e.g. 0.5 tsp or 'to taste') when a portion fraction is awkward.",
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "type": ["string", "null"], "minLength": 1 },
+        "to_taste": { "type": "boolean", "default": false }
+      },
+      "anyOf": [
+        {
+          "required": ["to_taste"],
+          "properties": { "to_taste": { "const": true } }
+        },
+        {
+          "required": ["value", "unit"],
+          "properties": {
+            "value": { "type": "number", "minimum": 0 },
+            "unit": { "type": "string", "minLength": 1 }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "medium": {
+      "type": "object",
+      "description": "Optional thermal or liquid bath metadata (e.g., frying oil, poaching broth).",
+      "minProperties": 1,
+      "properties": {
+        "type": { "type": "string", "minLength": 1, "examples": ["oil", "water", "broth", "brine"] },
+        "medium_ingredient_ref": { "$ref": "#/$defs/id", "description": "Ingredient supplying the bath, when it has its own quantity." },
+        "temperature": { "$ref": "#/$defs/temperature" }
+      },
+      "additionalProperties": false
+    },
+    "combination_input": {
+      "type": "object",
+      "required": ["ref_type", "ref_id"],
+      "properties": {
+        "ref_type": { "type": "string", "enum": ["ingredient", "combination_output", "sub_recipe"] },
+        "ref_id": { "$ref": "#/$defs/id" },
+        "portion_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1,
+          "description": "Fraction of the referenced ingredient/output used in this stage. Omit if using quantity_override."
+        },
+        "quantity_override": { "$ref": "#/$defs/quantity_override" },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "not": { "required": ["portion_fraction", "quantity_override"] },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": ["verb"],
+      "properties": {
+        "verb": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "fold", "whisk", "stir", "cream", "blend", "saute", "shallow_fry", "deep_fry",
+            "simmer", "boil", "steam", "bake", "deglaze", "emulsify", "marinate", "soak",
+            "layer", "top", "knead", "steep", "pour", "toss",
+            "preheat", "line", "melt", "portion", "cool", "mix", "chop", "dice", "slice",
+            "mince", "grate", "zest", "peel", "drain", "rinse", "dry", "season", "rest",
+            "chill", "freeze", "toast", "grill", "roast", "broil", "sear", "brown", "reduce",
+            "strain", "sift", "measure", "weigh", "grease", "dust", "glaze", "frost",
+            "decorate", "garnish", "wrap", "store", "serve", "plate"
+          ]
+        },
+        "equipment_id": { "$ref": "#/$defs/id" },
+        "combination_id": { "$ref": "#/$defs/id", "description": "Combination this action performs, when the step mixes or joins items." },
+        "temperature": { "$ref": "#/$defs/temperature" }
+      },
+      "additionalProperties": false
+    },
+    "duration_range": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "min_seconds": { "type": "integer", "minimum": 0 },
+        "max_seconds": { "type": "integer", "minimum": 0 },
+        "mode": { "type": "string", "enum": ["active", "passive", "attended_interval"] },
+        "timer_label": { "type": "string", "minLength": 1 }
+      },
+      "dependentRequired": { "max_seconds": ["min_seconds"] },
+      "additionalProperties": false
+    },
+    "sensory_cue": {
+      "type": "object",
+      "required": ["sense", "description"],
+      "properties": {
+        "sense": { "type": "string", "enum": ["visual", "aroma", "sound", "texture", "temperature"] },
+        "description": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

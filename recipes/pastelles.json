@@ -1,0 +1,838 @@
+{
+  "id": "37b10c7a-ca12-46eb-8e4e-ba79723686b4",
+  "version": "1.0.0",
+  "title": "Pastelles",
+  "description": "A Trinidadian Christmas staple: a soft cornmeal dough pressed flat, filled with minced beef, olives, capers and raisins, folded inside a banana leaf and steamed. The filling is coloured and seasoned with roucou (annatto).",
+  "notes": "The source lists 'Fresh banana leaves' in the ingredients but calls them 'fig leaves' in the method; in Trinidad, fig leaf is the local name for the banana leaf. The source also recommends a pastille press for pressing the dough; a tortilla press or a flat plate works as a substitute. Either cornmeal or corn flour can be used, but check the packet because the quantities may vary. The source does not state a yield; about 12 pastelles is an estimate based on the ingredient amounts. The original post also references a video showing how to fold the pastelles.",
+  "storage": "Store cooled, wrapped pastelles in the refrigerator for up to 5 days, or freeze for up to 3 months. Reheat by steaming, or microwave in the foil, until piping hot.",
+  "image": "https://eatahfoodtt.com/wp-content/uploads/2018/07/DSC00631.jpg",
+  "allergens": [
+    "soy",
+    "milk"
+  ],
+  "source": {
+    "name": "EatAhFood",
+    "url": "https://eatahfoodtt.com/recipes/simplylocal/pastelles/",
+    "author": "Renee"
+  },
+  "classification": {
+    "cuisines": [
+      "trinidadian",
+      "caribbean"
+    ],
+    "courses": [
+      "main"
+    ],
+    "difficulty": "easy"
+  },
+  "yield": {
+    "quantity": 12,
+    "unit": "pastelles",
+    "unit_system": "count",
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT1H15M",
+    "cook_duration": "PT20M",
+    "rest_duration": "PT5M",
+    "total_duration": "PT1H40M",
+    "active_minutes": 70,
+    "passive_minutes": 30
+  },
+  "equipment": [
+    {
+      "id": "eq_pot",
+      "name": "Medium pot",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_wooden_spoon",
+      "name": "Wooden spoon",
+      "category": "tool"
+    },
+    {
+      "id": "eq_bowl",
+      "name": "Large mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_pastille_press",
+      "name": "Pastille press",
+      "category": "tool"
+    },
+    {
+      "id": "eq_cutting_board",
+      "name": "Cutting board",
+      "category": "tool"
+    },
+    {
+      "id": "eq_knife",
+      "name": "Knife",
+      "category": "tool"
+    },
+    {
+      "id": "eq_gas_burner",
+      "name": "Gas stove burner",
+      "category": "heat_source"
+    },
+    {
+      "id": "eq_deep_pot",
+      "name": "Deep pot (stockpot)",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_steamer",
+      "name": "Strainer or steamer insert with lid",
+      "category": "tool"
+    },
+    {
+      "id": "eq_tongs",
+      "name": "Tongs",
+      "category": "tool",
+      "optional": true
+    },
+    {
+      "id": "eq_tray",
+      "name": "Tray or plate (for wrapped pastelles)",
+      "category": "vessel"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_soy_oil",
+      "name": "Soybean oil",
+      "raw_text": "3tbsp Cuisine Soy bean oil",
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_raisins",
+      "name": "Raisins",
+      "raw_text": "1/4 cup Cuisine raisins",
+      "quantity": {
+        "value": 0.25,
+        "unit": "cup",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_cornmeal",
+      "name": "Cornmeal",
+      "raw_text": "2 cups corn meal",
+      "quantity": {
+        "value": 2,
+        "unit": "cup",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_water",
+      "name": "Lukewarm water",
+      "raw_text": "3 cups lukewarm water",
+      "quantity": {
+        "value": 3,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "state": "lukewarm"
+    },
+    {
+      "id": "ing_butter",
+      "name": "Butter",
+      "raw_text": "2 tbsp soft butter",
+      "quantity": {
+        "value": 2,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "state": "softened"
+    },
+    {
+      "id": "ing_roucou",
+      "name": "Roucou (annatto seasoning)",
+      "raw_text": "1/4 cup Roucou",
+      "quantity": {
+        "value": 0.25,
+        "unit": "cup",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_capers",
+      "name": "Small capers",
+      "raw_text": "1 tbsp. small capers",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "drained"
+      ]
+    },
+    {
+      "id": "ing_minced_beef",
+      "name": "Minced beef",
+      "raw_text": "1 1/4 lbs minced meat",
+      "quantity": {
+        "value": 1.25,
+        "unit": "lb",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_onions",
+      "name": "Onion",
+      "raw_text": "2 medium onions",
+      "quantity": {
+        "value": 2,
+        "unit": "unit",
+        "unit_system": "count"
+      },
+      "preparation": [
+        "peeled",
+        "chopped"
+      ]
+    },
+    {
+      "id": "ing_chadon_beni",
+      "name": "Chadon beni (culantro)",
+      "raw_text": "2 tbsp chadon Beni",
+      "quantity": {
+        "value": 2,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "chopped"
+      ]
+    },
+    {
+      "id": "ing_pimento_pepper",
+      "name": "Pimento pepper",
+      "raw_text": "3 tbsp pimento pepper",
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "chopped"
+      ]
+    },
+    {
+      "id": "ing_garlic",
+      "name": "Garlic",
+      "raw_text": "3 tbsp minced garlic",
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "minced"
+      ]
+    },
+    {
+      "id": "ing_thyme",
+      "name": "Fresh thyme",
+      "raw_text": "1 tbsp fresh fine thyme",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "finely chopped"
+      ]
+    },
+    {
+      "id": "ing_chives",
+      "name": "Chives",
+      "raw_text": "2 tbsp chives",
+      "quantity": {
+        "value": 2,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "finely chopped"
+      ]
+    },
+    {
+      "id": "ing_ketchup",
+      "name": "Tomato ketchup",
+      "raw_text": "3 tbsp. tomato ketchup",
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      }
+    },
+    {
+      "id": "ing_olives",
+      "name": "Olives",
+      "raw_text": "1/2 cup olives finely chopped",
+      "quantity": {
+        "value": 0.5,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "finely chopped"
+      ]
+    },
+    {
+      "id": "ing_banana_leaves",
+      "name": "Fresh banana leaves (fig leaves)",
+      "raw_text": "Fresh banana leaves",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_foil",
+      "name": "Foil paper",
+      "raw_text": "Foil paper"
+    },
+    {
+      "id": "ing_salt_pepper",
+      "name": "Salt and black pepper",
+      "raw_text": "Salt and pepper to taste",
+      "scaling_policy": "to_taste"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_aromatics",
+      "step_id": "st_saute_aromatics",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_pot",
+      "method": "saute",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_soy_oil",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_onions",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_chadon_beni",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_pimento_pepper",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_garlic",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_thyme",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_chives",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "sauteed aromatics and herbs"
+    },
+    {
+      "id": "comb_beef",
+      "step_id": "st_brown_beef",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_pot",
+      "method": "saute",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_aromatics",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_minced_beef",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "browned beef and aromatics"
+    },
+    {
+      "id": "comb_filling",
+      "step_id": "st_finish_filling",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_pot",
+      "method": "stir",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_beef",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_ketchup",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_raisins",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_olives",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_capers",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_roucou",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_salt_pepper",
+          "quantity_override": {
+            "to_taste": true
+          }
+        }
+      ],
+      "output_label": "pastelle filling"
+    },
+    {
+      "id": "comb_dough",
+      "step_id": "st_mix_dough",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl",
+      "method": "stir",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_cornmeal",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_butter",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_salt_pepper",
+          "quantity_override": {
+            "to_taste": true
+          }
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_water",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "pastelle dough",
+      "notes": "Combine the cornmeal, butter and seasoning first, then add the lukewarm water and mix well."
+    },
+    {
+      "id": "comb_assembly",
+      "step_id": "st_assemble_pastelles",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_pastille_press",
+      "method": "fold",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_dough",
+          "portion_fraction": 0.0833,
+          "note": "One ball of dough (about 1/12 of the batch) per pastelle."
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_filling",
+          "portion_fraction": 0.0833,
+          "note": "One spoonful of filling (about 1/12 of the batch) per pastelle."
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_banana_leaves",
+          "portion_fraction": 1,
+          "note": "Leaves line the press and wrap each pastelle; cut to size as needed."
+        }
+      ],
+      "output_label": "formed pastelle",
+      "notes": "Assemble one pastelle at a time, greasing the banana leaves before each. Repeat until all the dough and filling are used, about 12 pastelles."
+    },
+    {
+      "id": "comb_wrap",
+      "step_id": "st_wrap_foil",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_tray",
+      "method": "fold",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_assembly",
+          "portion_fraction": 0.0833,
+          "note": "One folded pastelle at a time."
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_foil",
+          "portion_fraction": 1,
+          "note": "Enough foil to wrap each pastelle tightly."
+        }
+      ],
+      "output_label": "foil-wrapped pastelle",
+      "notes": "Wrap each folded pastelle tightly in foil and set it on the tray; repeat until all are wrapped."
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_saute_aromatics",
+      "order": 1,
+      "phase": "prep",
+      "instruction": "Place the soybean oil in a pot over medium heat. Add the onion, chadon beni, pimento pepper, garlic, thyme and chives and sauté for about 2 minutes, until softened and fragrant.",
+      "actions": [
+        {
+          "verb": "saute",
+          "equipment_id": "eq_pot",
+          "combination_id": "comb_aromatics",
+          "temperature": {
+            "heat_level": "medium"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 180,
+        "mode": "active",
+        "timer_label": "Saute aromatics"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Onions are translucent and the herbs have softened."
+        },
+        {
+          "sense": "aroma",
+          "description": "Garlic, thyme and chadon beni smell fragrant."
+        }
+      ]
+    },
+    {
+      "id": "st_brown_beef",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": [
+        "st_saute_aromatics"
+      ],
+      "instruction": "Add the minced beef to the pot and cook down for about 15 minutes, stirring occasionally and breaking up any lumps, until the beef is browned and cooked through.",
+      "actions": [
+        {
+          "verb": "brown",
+          "equipment_id": "eq_pot",
+          "combination_id": "comb_beef"
+        },
+        {
+          "verb": "stir",
+          "equipment_id": "eq_wooden_spoon"
+        }
+      ],
+      "duration": {
+        "min_seconds": 900,
+        "max_seconds": 900,
+        "mode": "attended_interval",
+        "timer_label": "Cook beef 15 min"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Beef is evenly browned with no pink remaining."
+        },
+        {
+          "sense": "aroma",
+          "description": "Savory browned-beef aroma."
+        }
+      ]
+    },
+    {
+      "id": "st_finish_filling",
+      "order": 3,
+      "phase": "prep",
+      "depends_on": [
+        "st_brown_beef"
+      ],
+      "instruction": "Stir in the tomato ketchup, raisins, finely chopped olives, capers and roucou. Cook for 1 to 2 minutes, then season with salt and pepper to taste, take off the heat and set aside.",
+      "actions": [
+        {
+          "verb": "stir",
+          "equipment_id": "eq_pot",
+          "combination_id": "comb_filling"
+        },
+        {
+          "verb": "season",
+          "equipment_id": "eq_pot"
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 120,
+        "mode": "active",
+        "timer_label": "Cook filling 1-2 min"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Roucou colours the filling a deep orange-red and the raisins plump slightly."
+        },
+        {
+          "sense": "aroma",
+          "description": "Sweet, tangy aroma from the ketchup and raisins."
+        }
+      ]
+    },
+    {
+      "id": "st_mix_dough",
+      "order": 4,
+      "phase": "prep",
+      "instruction": "In a large bowl, mix the cornmeal, softened butter, salt and black pepper. Add the lukewarm water and mix well until the dough is smooth and evenly combined. (Cornmeal or corn flour can be used; check the packet, as the quantities may vary.)",
+      "actions": [
+        {
+          "verb": "mix",
+          "equipment_id": "eq_bowl",
+          "combination_id": "comb_dough"
+        }
+      ],
+      "duration": {
+        "min_seconds": 180,
+        "max_seconds": 300,
+        "mode": "active",
+        "timer_label": "Mix dough"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "Dough is soft and pliable and holds together without sticking to the bowl."
+        }
+      ]
+    },
+    {
+      "id": "st_rest_dough",
+      "order": 5,
+      "phase": "rest",
+      "depends_on": [
+        "st_mix_dough"
+      ],
+      "instruction": "Leave the dough mixture to sit for 5 minutes.",
+      "actions": [],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "passive",
+        "timer_label": "Rest dough 5 min"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "The dough has hydrated and feels softer and easier to shape."
+        }
+      ]
+    },
+    {
+      "id": "st_prep_leaves",
+      "order": 6,
+      "phase": "mise_en_place",
+      "instruction": "Clean the banana (fig) leaves and cut them to the size you want. Pass each piece over a flame until it softens and turns glossy and pliable.",
+      "actions": [
+        {
+          "verb": "slice",
+          "equipment_id": "eq_cutting_board"
+        },
+        {
+          "verb": "toast",
+          "equipment_id": "eq_gas_burner"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 600,
+        "mode": "active",
+        "timer_label": "Prepare and soften leaves"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Leaves turn glossy, bright green and hang limp once softened."
+        }
+      ]
+    },
+    {
+      "id": "st_assemble_pastelles",
+      "order": 7,
+      "phase": "prep",
+      "depends_on": [
+        "st_rest_dough",
+        "st_finish_filling",
+        "st_prep_leaves"
+      ],
+      "instruction": "Grease two banana leaves and lay them in the pastille press. Place a ball of dough in the centre and press down firmly until the dough is flat. Spoon some filling into the centre, bring the sides of the leaf up and fold over to enclose the filling. Repeat until all the dough and filling are used.",
+      "actions": [
+        {
+          "verb": "grease"
+        },
+        {
+          "verb": "portion",
+          "equipment_id": "eq_pastille_press"
+        },
+        {
+          "verb": "fold",
+          "equipment_id": "eq_pastille_press",
+          "combination_id": "comb_assembly"
+        }
+      ],
+      "duration": {
+        "min_seconds": 1500,
+        "max_seconds": 2400,
+        "mode": "active",
+        "timer_label": "Shape and fold pastelles"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "Dough is pressed thin enough to fold without tearing, and the filling is fully enclosed with no gaps."
+        }
+      ]
+    },
+    {
+      "id": "st_wrap_foil",
+      "order": 8,
+      "phase": "prep",
+      "depends_on": [
+        "st_assemble_pastelles"
+      ],
+      "instruction": "Wrap each folded pastelle tightly in foil and set it aside. Continue until all the pastelles are wrapped.",
+      "actions": [
+        {
+          "verb": "wrap",
+          "equipment_id": "eq_tray",
+          "combination_id": "comb_wrap"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 480,
+        "mode": "active",
+        "timer_label": "Wrap pastelles in foil"
+      }
+    },
+    {
+      "id": "st_heat_water",
+      "order": 9,
+      "phase": "cook",
+      "instruction": "Fill a deep pot with enough water to come up to the steamer insert and heat over medium heat until a rolling boil develops.",
+      "actions": [
+        {
+          "verb": "boil",
+          "equipment_id": "eq_deep_pot",
+          "temperature": {
+            "heat_level": "medium"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 420,
+        "max_seconds": 600,
+        "mode": "passive",
+        "timer_label": "Bring water to a boil"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Water is at a rolling boil."
+        }
+      ]
+    },
+    {
+      "id": "st_steam",
+      "order": 10,
+      "phase": "cook",
+      "depends_on": [
+        "st_wrap_foil",
+        "st_heat_water"
+      ],
+      "instruction": "Set a strainer or steamer insert in the pot and arrange the foil-wrapped pastelles in it, working in batches if they do not fit in a single layer. Cover and steam for 15 to 20 minutes, until the pastelles are cooked through; a steam cooker can be used instead.",
+      "actions": [
+        {
+          "verb": "steam",
+          "equipment_id": "eq_steamer"
+        }
+      ],
+      "duration": {
+        "min_seconds": 900,
+        "max_seconds": 1200,
+        "mode": "attended_interval",
+        "timer_label": "Steam pastelles 15-20 min"
+      },
+      "sensory_cues": [
+        {
+          "sense": "aroma",
+          "description": "Cornmeal and banana-leaf fragrance fills the kitchen."
+        },
+        {
+          "sense": "texture",
+          "description": "Pastelles feel firm when lifted and hold their shape."
+        },
+        {
+          "sense": "visual",
+          "description": "The leaf wrappings have darkened and the parcels feel heavy and set."
+        }
+      ]
+    },
+    {
+      "id": "st_serve",
+      "order": 11,
+      "phase": "finish",
+      "depends_on": [
+        "st_steam"
+      ],
+      "instruction": "Once cooked, remove the pastelles from the steamer with tongs, unwrap and serve hot.",
+      "actions": [
+        {
+          "verb": "serve"
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 120,
+        "mode": "active",
+        "timer_label": "Unwrap and serve"
+      },
+      "sensory_cues": [
+        {
+          "sense": "temperature",
+          "description": "Pastelles are piping hot in the centre."
+        }
+      ]
+    }
+  ]
+}

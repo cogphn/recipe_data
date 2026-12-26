@@ -1,0 +1,459 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "1.0.0",
+  "title": "Apple Pie",
+  "description": "A classic double-crust apple pie with a cinnamon-spiced filling.",
+  "notes": "Use a mix of tart and sweet apples for the best flavour and texture.",
+  "storage": "Store covered at room temperature for up to 2 days, or refrigerated for up to 5 days.",
+  "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+  ],
+  "classification": {
+    "cuisines": [
+      "American"
+    ],
+    "courses": [
+      "dessert"
+    ],
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "difficulty": "medium"
+  },
+  "yield": {
+    "quantity": 8,
+    "unit": "servings",
+    "unit_system": "count",
+    "serving_weight_grams": 180,
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT45M",
+    "cook_duration": "PT55M",
+    "rest_duration": "PT2H",
+    "total_duration": "PT3H40M",
+    "active_minutes": 45,
+    "passive_minutes": 175
+  },
+  "equipment": [
+    {
+      "id": "eq_pie_dish",
+      "name": "23 cm pie dish",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_mixing_bowl",
+      "name": "large mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_oven",
+      "name": "oven",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_rolling_pin",
+      "name": "rolling pin",
+      "category": "tool"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_flour",
+      "name": "all-purpose flour",
+      "raw_text": "315 g all-purpose flour, plus more for dusting",
+      "quantity": {
+        "value": 315,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_salt",
+      "name": "fine salt",
+      "raw_text": "1 tsp fine salt",
+      "quantity": {
+        "value": 1,
+        "unit": "tsp",
+        "unit_system": "custom"
+      }
+    },
+    {
+      "id": "ing_butter",
+      "name": "unsalted butter",
+      "raw_text": "225 g cold unsalted butter, cubed",
+      "quantity": {
+        "value": 225,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": [
+        "cubed"
+      ],
+      "state": "chilled"
+    },
+    {
+      "id": "ing_ice_water",
+      "name": "ice water",
+      "raw_text": "90-120 ml ice water",
+      "quantity": {
+        "min_value": 90,
+        "max_value": 120,
+        "unit": "ml",
+        "unit_system": "metric"
+      },
+      "state": "chilled"
+    },
+    {
+      "id": "ing_apples",
+      "name": "apples",
+      "raw_text": "1.2 kg apples, peeled, cored, and sliced 6 mm thick",
+      "quantity": {
+        "value": 1200,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": [
+        "peeled",
+        "cored",
+        "sliced"
+      ]
+    },
+    {
+      "id": "ing_sugar",
+      "name": "granulated sugar",
+      "raw_text": "150 g granulated sugar",
+      "quantity": {
+        "value": 150,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_brown_sugar",
+      "name": "light brown sugar",
+      "raw_text": "50 g light brown sugar",
+      "quantity": {
+        "value": 50,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_cornstarch",
+      "name": "cornstarch",
+      "raw_text": "30 g cornstarch",
+      "quantity": {
+        "value": 30,
+        "unit": "g",
+        "unit_system": "metric"
+      }
+    },
+    {
+      "id": "ing_cinnamon",
+      "name": "ground cinnamon",
+      "raw_text": "1.5 tsp ground cinnamon",
+      "quantity": {
+        "value": 1.5,
+        "unit": "tsp",
+        "unit_system": "custom"
+      }
+    },
+    {
+      "id": "ing_nutmeg",
+      "name": "ground nutmeg",
+      "raw_text": "0.25 tsp ground nutmeg",
+      "quantity": {
+        "value": 0.25,
+        "unit": "tsp",
+        "unit_system": "custom"
+      }
+    },
+    {
+      "id": "ing_lemon_juice",
+      "name": "lemon juice",
+      "raw_text": "1 tbsp lemon juice",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "custom"
+      }
+    },
+    {
+      "id": "ing_egg",
+      "name": "egg",
+      "raw_text": "1 egg, beaten with 1 tbsp water, for egg wash",
+      "quantity": {
+        "value": 1,
+        "unit": "unit",
+        "unit_system": "count"
+      },
+      "preparation": [
+        "beaten"
+      ]
+    },
+    {
+      "id": "ing_coarse_sugar",
+      "name": "coarse sugar",
+      "raw_text": "1 tbsp coarse sugar, for sprinkling",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "custom"
+      },
+      "optional": true
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_dough",
+      "step_id": "st_make_dough",
+      "target_equipment_id": "eq_mixing_bowl",
+      "method": "stir",
+      "addition_style": "gradual_dusting",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_flour"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_salt"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_butter"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_ice_water"
+        }
+      ],
+      "output_label": "pie dough"
+    },
+    {
+      "id": "comb_filling",
+      "step_id": "st_make_filling",
+      "target_equipment_id": "eq_mixing_bowl",
+      "method": "toss",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_apples"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_sugar"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_brown_sugar"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_cornstarch"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_cinnamon"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_nutmeg"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_lemon_juice"
+        }
+      ],
+      "output_label": "apple filling"
+    },
+    {
+      "id": "comb_assemble_pie",
+      "step_id": "st_assemble",
+      "target_equipment_id": "eq_pie_dish",
+      "method": "layer",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_dough"
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_filling"
+        }
+      ],
+      "output_label": "assembled apple pie"
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_make_dough",
+      "order": 1,
+      "phase": "prep",
+      "instruction": "Whisk the flour and salt in a large bowl. Cut in the cold butter until pea-sized pieces remain, then stir in ice water a little at a time until the dough just holds together. Divide into two discs, wrap, and chill for 1 hour.",
+      "actions": [
+        {
+          "verb": "mix",
+          "equipment_id": "eq_mixing_bowl",
+          "combination_id": "comb_dough"
+        },
+        {
+          "verb": "chill"
+        }
+      ],
+      "duration": {
+        "min_seconds": 3600,
+        "max_seconds": 3600,
+        "mode": "passive",
+        "timer_label": "Chill dough"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "The dough holds together when squeezed but is not sticky."
+        }
+      ]
+    },
+    {
+      "id": "st_make_filling",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": [
+        "st_make_dough"
+      ],
+      "instruction": "Toss the apples with the sugars, cornstarch, cinnamon, nutmeg, and lemon juice until evenly coated. Let stand for 15 minutes.",
+      "actions": [
+        {
+          "verb": "toss",
+          "equipment_id": "eq_mixing_bowl",
+          "combination_id": "comb_filling"
+        },
+        {
+          "verb": "rest"
+        }
+      ],
+      "duration": {
+        "min_seconds": 900,
+        "max_seconds": 900,
+        "mode": "passive",
+        "timer_label": "Macerate apples"
+      }
+    },
+    {
+      "id": "st_preheat",
+      "order": 3,
+      "phase": "prep",
+      "depends_on": [
+        "st_make_filling"
+      ],
+      "instruction": "Preheat the oven to 220 C with a rack in the lower third.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 220,
+            "unit": "C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_assemble",
+      "order": 4,
+      "phase": "prep",
+      "depends_on": [
+        "st_preheat"
+      ],
+      "instruction": "Roll one dough disc into a 30 cm circle and fit it into the pie dish. Add the filling, mounding it slightly in the centre. Roll out the second disc, place it over the filling, trim and crimp the edges, and cut several vents in the top. Brush with egg wash and sprinkle with coarse sugar if using.",
+      "actions": [
+        {
+          "verb": "layer",
+          "equipment_id": "eq_pie_dish",
+          "combination_id": "comb_assemble_pie"
+        },
+        {
+          "verb": "glaze"
+        }
+      ],
+      "duration": {
+        "min_seconds": 900,
+        "max_seconds": 900,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_bake",
+      "order": 5,
+      "phase": "cook",
+      "depends_on": [
+        "st_assemble"
+      ],
+      "instruction": "Bake for 20 minutes at 220 C, then reduce the oven temperature to 190 C and bake for 35 minutes more, until the crust is deep golden and the filling bubbles through the vents.",
+      "actions": [
+        {
+          "verb": "bake",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 220,
+            "unit": "C"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 3300,
+        "max_seconds": 3300,
+        "mode": "passive",
+        "timer_label": "Bake pie"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "The crust is deep golden and thick juices bubble through the vents."
+        }
+      ]
+    },
+    {
+      "id": "st_cool",
+      "order": 6,
+      "phase": "rest",
+      "depends_on": [
+        "st_bake"
+      ],
+      "instruction": "Cool on a rack for at least 2 hours before slicing so the filling sets.",
+      "actions": [
+        {
+          "verb": "cool"
+        }
+      ],
+      "duration": {
+        "min_seconds": 7200,
+        "max_seconds": 7200,
+        "mode": "passive",
+        "timer_label": "Cool pie"
+      }
+    },
+    {
+      "id": "st_serve",
+      "order": 7,
+      "phase": "plate",
+      "depends_on": [
+        "st_cool"
+      ],
+      "instruction": "Slice and serve warm or at room temperature.",
+      "actions": [
+        {
+          "verb": "slice"
+        },
+        {
+          "verb": "serve"
+        }
+      ]
+    }
+  ]
+}

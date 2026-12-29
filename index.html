@@ -310,6 +310,7 @@
   function fmtTemp(t){
     if (!t) return "";
     if (t.value != null) return t.value + " " + (t.unit || "C");
+    if (t.min_value != null && t.max_value != null) return t.min_value + "–" + t.max_value + " " + (t.unit || "C");
     if (t.heat_level) return String(t.heat_level).replace(/_/g, " ") + " heat";
     return "";
   }

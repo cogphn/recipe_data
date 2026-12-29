@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schemas/recipe.v1.3.json",
+  "$id": "https://example.org/schemas/recipe.v1.4.json",
   "title": "Recipe",
   "type": "object",
   "required": ["id", "title", "yield", "timing", "ingredients", "steps"],
@@ -236,11 +236,14 @@
       "type": "object",
       "properties": {
         "value": { "type": "number" },
+        "min_value": { "type": "number" },
+        "max_value": { "type": "number" },
         "unit": { "type": "string", "enum": ["C", "F"] },
         "heat_level": { "type": "string", "enum": ["low", "medium_low", "medium", "medium_high", "high"] }
       },
       "anyOf": [
         { "required": ["value", "unit"] },
+        { "required": ["min_value", "max_value", "unit"] },
         { "required": ["heat_level"] }
       ],
       "additionalProperties": false
@@ -336,7 +339,8 @@
             "mince", "grate", "zest", "peel", "drain", "rinse", "dry", "season", "rest",
             "chill", "freeze", "toast", "grill", "roast", "broil", "sear", "brown", "reduce",
             "strain", "sift", "measure", "weigh", "grease", "dust", "glaze", "frost",
-            "decorate", "garnish", "wrap", "store", "serve", "plate"
+            "decorate", "garnish", "wrap", "store", "serve", "plate",
+            "check_temperature", "drizzle"
           ]
         },
         "equipment_id": { "$ref": "#/$defs/id" },

@@ -1,0 +1,529 @@
+{
+  "id": "e7a9c4b2-6d1f-4e8a-9b3c-5f2a8d1e7c4b",
+  "version": "1.0.0",
+  "title": "Pineapple Upside-Down Cupcakes",
+  "description": "Individual cupcakes with a caramelized brown sugar, butter, and pineapple topping baked directly in the bottom of each muffin cup and inverted while warm.",
+  "notes": "Do not use paper liners so the brown sugar and butter can caramelize properly. You can swap crushed pineapple for mini pineapple rings or trimmed canned slices for the classic look.",
+  "storage": "Store airtight at room temperature for up to 2 days or refrigerate for up to 4 days.",
+  "allergens": ["wheat", "gluten", "milk", "eggs"],
+  "classification": {
+    "cuisines": ["American"],
+    "courses": ["dessert"],
+    "dietary_tags": ["vegetarian"],
+    "difficulty": "easy"
+  },
+  "yield": {
+    "quantity": 12,
+    "unit": "cupcakes",
+    "unit_system": "count",
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT15M",
+    "cook_duration": "PT22M",
+    "rest_duration": "PT5M",
+    "total_duration": "PT42M",
+    "active_minutes": 15,
+    "passive_minutes": 27
+  },
+  "equipment": [
+    {
+      "id": "eq_oven",
+      "name": "Oven",
+      "category": "heat_source"
+    },
+    {
+      "id": "eq_muffin_tin",
+      "name": "12-cup standard muffin tin",
+      "category": "vessel",
+      "capacity_count": 12
+    },
+    {
+      "id": "eq_medium_bowl",
+      "name": "Medium mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_large_bowl",
+      "name": "Large mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_whisk",
+      "name": "Whisk",
+      "category": "tool"
+    },
+    {
+      "id": "eq_mixer",
+      "name": "Hand or stand mixer",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_knife",
+      "name": "Thin paring knife",
+      "category": "tool"
+    },
+    {
+      "id": "eq_wire_rack",
+      "name": "Wire cooling rack",
+      "category": "tool"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_butter_topping",
+      "name": "unsalted butter",
+      "raw_text": "1/4 cup unsalted butter, melted (for topping)",
+      "quantity": {
+        "value": 0.25,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "state": "melted",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_brown_sugar",
+      "name": "light brown sugar",
+      "raw_text": "1/2 cup light brown sugar, packed",
+      "quantity": {
+        "value": 0.5,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "preparation": ["packed"],
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_crushed_pineapple",
+      "name": "crushed pineapple",
+      "raw_text": "1 can (20 oz) crushed pineapple, drained (reserve juice)",
+      "quantity": {
+        "value": 20,
+        "unit": "oz",
+        "unit_system": "imperial"
+      },
+      "preparation": ["drained"],
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "mini pineapple rings or trimmed canned pineapple slices",
+          "ratio": 1,
+          "notes": "Use 1 ring or trimmed slice per muffin cup for a classic presentation."
+        }
+      ]
+    },
+    {
+      "id": "ing_maraschino_cherries",
+      "name": "maraschino cherries",
+      "raw_text": "6 whole maraschino cherries, halved",
+      "quantity": {
+        "value": 6,
+        "unit": "whole",
+        "unit_system": "count"
+      },
+      "preparation": ["halved"],
+      "scaling_policy": "discrete_round"
+    },
+    {
+      "id": "ing_flour",
+      "name": "all-purpose flour",
+      "raw_text": "1 1/2 cups all-purpose flour",
+      "quantity": {
+        "value": 1.5,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_baking_powder",
+      "name": "baking powder",
+      "raw_text": "1 1/2 tsp baking powder",
+      "quantity": {
+        "value": 1.5,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_salt",
+      "name": "salt",
+      "raw_text": "1/2 tsp salt",
+      "quantity": {
+        "value": 0.5,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_butter_batter",
+      "name": "unsalted butter",
+      "raw_text": "1/2 cup unsalted butter, softened (for batter)",
+      "quantity": {
+        "value": 0.5,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "state": "softened",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_granulated_sugar",
+      "name": "granulated sugar",
+      "raw_text": "3/4 cup granulated sugar",
+      "quantity": {
+        "value": 0.75,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_eggs",
+      "name": "large eggs",
+      "raw_text": "2 large eggs, room temperature",
+      "quantity": {
+        "value": 2,
+        "unit": "unit",
+        "unit_system": "count"
+      },
+      "state": "room_temperature",
+      "scaling_policy": "discrete_round"
+    },
+    {
+      "id": "ing_vanilla",
+      "name": "vanilla extract",
+      "raw_text": "1 tsp vanilla extract",
+      "quantity": {
+        "value": 1,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_pineapple_juice",
+      "name": "reserved pineapple juice",
+      "raw_text": "1/2 cup reserved pineapple juice",
+      "quantity": {
+        "value": 0.5,
+        "unit": "cup",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_topping_layer",
+      "step_id": "st_layer_topping",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_muffin_tin",
+      "method": "layer",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_butter_topping",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_brown_sugar",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_maraschino_cherries",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_crushed_pineapple",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "caramelized pineapple topping layer"
+    },
+    {
+      "id": "comb_dry_mix",
+      "step_id": "st_mix_dry",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_medium_bowl",
+      "method": "whisk",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_flour",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_baking_powder",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_salt",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "dry ingredients"
+    },
+    {
+      "id": "comb_creamed_butter",
+      "step_id": "st_cream_butter",
+      "timing_relation": "staged",
+      "target_equipment_id": "eq_large_bowl",
+      "method": "cream",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_butter_batter",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_granulated_sugar",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_eggs",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_vanilla",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "creamed butter and egg mixture"
+    },
+    {
+      "id": "comb_batter",
+      "step_id": "st_combine_batter",
+      "timing_relation": "staged",
+      "target_equipment_id": "eq_large_bowl",
+      "method": "stir",
+      "addition_style": "in_batches",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_creamed_butter",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_dry_mix",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_pineapple_juice",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "cupcake batter"
+    },
+    {
+      "id": "comb_assembled_cupcakes",
+      "step_id": "st_bake",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_muffin_tin",
+      "method": "bake",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_topping_layer",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_batter",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "baked pineapple upside-down cupcakes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_prep_pan",
+      "order": 1,
+      "phase": "mise_en_place",
+      "instruction": "Preheat oven to 350°F (175°C) and generously grease a 12-cup standard muffin tin with butter or baking spray.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 350,
+            "unit": "F"
+          }
+        },
+        {
+          "verb": "grease",
+          "equipment_id": "eq_muffin_tin"
+        }
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 120,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_layer_topping",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": ["st_prep_pan"],
+      "instruction": "Divide melted butter evenly among the 12 cups, top each with about 2 tsp brown sugar, half a cherry (cut side up), and a spoonful of drained pineapple.",
+      "actions": [
+        {
+          "verb": "layer",
+          "equipment_id": "eq_muffin_tin",
+          "combination_id": "comb_topping_layer"
+        }
+      ],
+      "duration": {
+        "min_seconds": 240,
+        "max_seconds": 240,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_mix_dry",
+      "order": 3,
+      "phase": "prep",
+      "instruction": "In a medium bowl, whisk together the flour, baking powder, and salt.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_medium_bowl",
+          "combination_id": "comb_dry_mix"
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 60,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_cream_butter",
+      "order": 4,
+      "phase": "prep",
+      "instruction": "Beat softened butter and granulated sugar until light and fluffy, about 2 minutes, then beat in the eggs one at a time and add vanilla.",
+      "actions": [
+        {
+          "verb": "cream",
+          "equipment_id": "eq_large_bowl",
+          "combination_id": "comb_creamed_butter"
+        }
+      ],
+      "duration": {
+        "min_seconds": 180,
+        "max_seconds": 240,
+        "mode": "active",
+        "timer_label": "Cream butter and sugar"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "light and fluffy"
+        }
+      ]
+    },
+    {
+      "id": "st_combine_batter",
+      "order": 5,
+      "phase": "prep",
+      "depends_on": ["st_mix_dry", "st_cream_butter"],
+      "instruction": "Alternate adding the dry ingredients and reserved pineapple juice to the butter mixture, mixing just until smooth.",
+      "actions": [
+        {
+          "verb": "stir",
+          "equipment_id": "eq_large_bowl",
+          "combination_id": "comb_batter"
+        }
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 120,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "just smooth without overmixing"
+        }
+      ]
+    },
+    {
+      "id": "st_bake",
+      "order": 6,
+      "phase": "cook",
+      "depends_on": ["st_layer_topping", "st_combine_batter"],
+      "instruction": "Spoon batter evenly over the pineapple layer until cups are about 3/4 full and bake 20 to 24 minutes until a toothpick comes out clean.",
+      "actions": [
+        {
+          "verb": "portion",
+          "equipment_id": "eq_muffin_tin"
+        },
+        {
+          "verb": "bake",
+          "equipment_id": "eq_oven",
+          "combination_id": "comb_assembled_cupcakes",
+          "temperature": {
+            "value": 350,
+            "unit": "F"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 1200,
+        "max_seconds": 1440,
+        "mode": "passive",
+        "timer_label": "Bake cupcakes"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "golden tops and a toothpick inserted in the center comes out clean"
+        }
+      ]
+    },
+    {
+      "id": "st_invert",
+      "order": 7,
+      "phase": "finish",
+      "depends_on": ["st_bake"],
+      "instruction": "Cool in the pan for 5 minutes, run a thin knife around each edge, and invert onto a wire rack or serving platter.",
+      "actions": [
+        {
+          "verb": "cool",
+          "equipment_id": "eq_muffin_tin"
+        },
+        {
+          "verb": "plate",
+          "equipment_id": "eq_wire_rack"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "passive",
+        "timer_label": "Cool before inverting"
+      },
+      "sensory_cues": [
+        {
+          "sense": "temperature",
+          "description": "still warm so the caramelized topping releases cleanly without sticking"
+        }
+      ]
+    }
+  ]
+}

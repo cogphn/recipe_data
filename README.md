@@ -1,4 +1,4 @@
-# recipe_data
+# Recipe Data
 
 Structured, machine-readable recipes (JSON, schema v1.2 / v1.3) plus a single-file
 browser viewer for them.

@@ -1,7 +1,11 @@
 # Recipe Data
 
-Structured, machine-readable recipes (JSON, schema v1.2 / v1.3) plus a single-file
+A research project which attempts to answer the question: "Can Recipes be documented online without ads and the author's life story?" 
+
+
+This repo contains structured, machine-readable recipes (JSON, schema v1.2 / v1.3) plus a single-file
 browser viewer for them.
+
 
 Live site: **https://cogphn.github.io/recipe_data/** — the viewer loads every recipe in
 `recipes/` and supports shareable links such as

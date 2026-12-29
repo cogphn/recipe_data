@@ -132,4 +132,382 @@
       "scaling_policy": "linear"
     },
     {
-      "id": "ing_shaoxing_
+      "id": "ing_shaoxing_wine",
+      "name": "Shaoxing wine",
+      "raw_text": "1 tbsp Shaoxing wine (or dry sherry)",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "dry sherry",
+          "quantity": {
+            "value": 1,
+            "unit": "tbsp",
+            "unit_system": "imperial"
+          },
+          "ratio": 1,
+          "notes": "1:1 substitute for Shaoxing wine"
+        }
+      ]
+    },
+    {
+      "id": "ing_lemon_juice",
+      "name": "lemon juice",
+      "raw_text": "1 tbsp freshly squeezed lemon juice (or rice vinegar)",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "freshly squeezed"
+      ],
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "rice vinegar",
+          "quantity": {
+            "value": 1,
+            "unit": "tbsp",
+            "unit_system": "imperial"
+          },
+          "ratio": 1,
+          "notes": "Milder acidity that won't soften the pork's exterior as quickly"
+        }
+      ]
+    },
+    {
+      "id": "ing_ginger",
+      "name": "fresh ginger",
+      "raw_text": "1 tbsp fresh ginger, finely grated (or ½ tsp ground ginger)",
+      "quantity": {
+        "value": 1,
+        "unit": "tbsp",
+        "unit_system": "imperial"
+      },
+      "preparation": [
+        "finely grated"
+      ],
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "ground ginger",
+          "quantity": {
+            "value": 0.5,
+            "unit": "tsp",
+            "unit_system": "imperial"
+          },
+          "ratio": 0.167,
+          "notes": "1/2 tsp ground ginger in place of 1 tbsp fresh grated ginger"
+        }
+      ]
+    },
+    {
+      "id": "ing_garlic_powder",
+      "name": "garlic powder",
+      "raw_text": "1 tsp garlic powder",
+      "quantity": {
+        "value": 1,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_five_spice",
+      "name": "Chinese five-spice powder",
+      "raw_text": "½ tsp Chinese five-spice powder",
+      "quantity": {
+        "value": 0.5,
+        "unit": "tsp",
+        "unit_system": "imperial"
+      },
+      "scaling_policy": "linear"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_marinade",
+      "step_id": "st_make_marinade",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_bowl_mix",
+      "method": "whisk",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_unagi_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_hoisin_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_soy_sauce"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_shaoxing_wine"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_lemon_juice"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_ginger"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_garlic_powder"
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_five_spice"
+        }
+      ],
+      "output_label": "char siu marinade"
+    },
+    {
+      "id": "comb_marinated_pork",
+      "step_id": "st_marinate_pork",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_ziptop_bag",
+      "method": "marinate",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_pork_tenderloin"
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinade",
+          "portion_fraction": 0.75,
+          "note": "Remainder reserved for glazing"
+        }
+      ],
+      "output_label": "marinated pork tenderloin"
+    },
+    {
+      "id": "comb_glazed_pork",
+      "step_id": "st_glaze_and_char",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_baking_sheet",
+      "method": "top",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinated_pork"
+        },
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_marinade",
+          "portion_fraction": 0.25,
+          "note": "Reserved clean marinade (about 2–3 tbsp)"
+        }
+      ],
+      "output_label": "glazed pork tenderloin"
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_make_marinade",
+      "order": 1,
+      "phase": "prep",
+      "instruction": "In a bowl, whisk together the unagi sauce, hoisin sauce, soy sauce, Shaoxing wine, lemon juice, grated ginger, garlic powder, and Chinese five-spice powder until smooth. Reserve about 2 to 3 tablespoons of the mixture in a separate small bowl to use as a fresh glaze at the end.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_bowl_mix",
+          "combination_id": "comb_marinade"
+        },
+        {
+          "verb": "portion",
+          "equipment_id": "eq_bowl_small"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "st_marinate_pork",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": [
+        "st_make_marinade"
+      ],
+      "instruction": "Place the trimmed pork tenderloin in a zip-top bag or shallow dish and pour the remaining marinade over it, turning to coat evenly. Seal and refrigerate for 2 to 4 hours (avoid going overnight, as the acid in the lemon juice will start breaking down the tenderloin's texture).",
+      "actions": [
+        {
+          "verb": "marinate",
+          "equipment_id": "eq_ziptop_bag",
+          "combination_id": "comb_marinated_pork"
+        },
+        {
+          "verb": "chill",
+          "equipment_id": "eq_ziptop_bag"
+        }
+      ],
+      "duration": {
+        "min_seconds": 7200,
+        "max_seconds": 14400,
+        "mode": "passive",
+        "timer_label": "Marinate pork"
+      }
+    },
+    {
+      "id": "st_prep_oven",
+      "order": 3,
+      "phase": "mise_en_place",
+      "instruction": "Preheat your oven to 425°F (220°C). Line a baking sheet with foil for easy cleanup (the sugars in the unagi and hoisin sauces will caramelize and stick), and place a wire rack on top if you have one.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 425,
+            "unit": "F"
+          }
+        },
+        {
+          "verb": "line",
+          "equipment_id": "eq_baking_sheet"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 300,
+        "mode": "active"
+      }
+    },
+    {
+      "id": "st_roast",
+      "order": 4,
+      "phase": "cook",
+      "depends_on": [
+        "st_marinate_pork",
+        "st_prep_oven"
+      ],
+      "instruction": "Remove the pork from the marinade (discard the used marinade). Place it on the wire rack or lined sheet and roast for 16–22 minutes, turning halfway through. Use an instant-read thermometer to pull it early at 130–135°F (54–57°C) at the thickest part so it doesn't overcook under the broiler.",
+      "actions": [
+        {
+          "verb": "roast",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "value": 425,
+            "unit": "F"
+          }
+        },
+        {
+          "verb": "check_temperature",
+          "equipment_id": "eq_thermometer",
+          "temperature": {
+            "min_value": 130,
+            "max_value": 135,
+            "unit": "F"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 960,
+        "max_seconds": 1320,
+        "mode": "attended_interval",
+        "timer_label": "Roast pork tenderloin"
+      },
+      "sensory_cues": [
+        {
+          "sense": "temperature",
+          "description": "internal temperature of 130–135°F (54–57°C) at the thickest part"
+        }
+      ]
+    },
+    {
+      "id": "st_glaze_and_char",
+      "order": 5,
+      "phase": "finish",
+      "depends_on": [
+        "st_roast"
+      ],
+      "instruction": "Brush the reserved clean marinade all over the pork. Switch the oven to broil (high) and broil for 1–2 minutes per side until the glaze is bubbly and lightly charred at the edges, and the internal temperature reaches 140–145°F (60–63°C). Watch it closely so the unagi and hoisin sauces don't burn.",
+      "actions": [
+        {
+          "verb": "glaze",
+          "equipment_id": "eq_brush",
+          "combination_id": "comb_glazed_pork"
+        },
+        {
+          "verb": "broil",
+          "equipment_id": "eq_oven",
+          "temperature": {
+            "heat_level": "high"
+          }
+        },
+        {
+          "verb": "check_temperature",
+          "equipment_id": "eq_thermometer",
+          "temperature": {
+            "min_value": 140,
+            "max_value": 145,
+            "unit": "F"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 240,
+        "mode": "active",
+        "timer_label": "Broil glazed pork"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "glaze is bubbly and lightly charred at the edges"
+        }
+      ]
+    },
+    {
+      "id": "st_rest_and_slice",
+      "order": 6,
+      "phase": "rest",
+      "depends_on": [
+        "st_glaze_and_char"
+      ],
+      "instruction": "Transfer the pork to a cutting board and let it rest for 5–10 minutes so the juices redistribute and the internal temperature settles at 145°F (63°C). Slice into medallions on a slight bias, drizzle with a little extra unagi sauce if desired, and serve.",
+      "actions": [
+        {
+          "verb": "rest",
+          "equipment_id": "eq_cutting_board"
+        },
+        {
+          "verb": "slice",
+          "equipment_id": "eq_cutting_board"
+        },
+        {
+          "verb": "drizzle"
+        },
+        {
+          "verb": "serve"
+        }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 600,
+        "mode": "passive",
+        "timer_label": "Rest pork before slicing"
+      }
+    }
+  ]
+}

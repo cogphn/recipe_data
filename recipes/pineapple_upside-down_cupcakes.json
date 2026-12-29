@@ -5,11 +5,22 @@
   "description": "Individual cupcakes with a caramelized brown sugar, butter, and pineapple topping baked directly in the bottom of each muffin cup and inverted while warm.",
   "notes": "Do not use paper liners so the brown sugar and butter can caramelize properly. You can swap crushed pineapple for mini pineapple rings or trimmed canned slices for the classic look.",
   "storage": "Store airtight at room temperature for up to 2 days or refrigerate for up to 4 days.",
-  "allergens": ["wheat", "gluten", "milk", "eggs"],
+  "allergens": [
+    "wheat",
+    "gluten",
+    "milk",
+    "eggs"
+  ],
   "classification": {
-    "cuisines": ["American"],
-    "courses": ["dessert"],
-    "dietary_tags": ["vegetarian"],
+    "cuisines": [
+      "American"
+    ],
+    "courses": [
+      "dessert"
+    ],
+    "dietary_tags": [
+      "vegetarian"
+    ],
     "difficulty": "easy"
   },
   "yield": {
@@ -19,11 +30,11 @@
     "scalable": true
   },
   "timing": {
-    "prep_duration": "PT15M",
+    "prep_duration": "PT12M30S",
     "cook_duration": "PT22M",
     "rest_duration": "PT5M",
-    "total_duration": "PT42M",
-    "active_minutes": 15,
+    "total_duration": "PT39M30S",
+    "active_minutes": 12.5,
     "passive_minutes": 27
   },
   "equipment": [
@@ -91,7 +102,9 @@
         "unit": "cup",
         "unit_system": "imperial"
       },
-      "preparation": ["packed"],
+      "preparation": [
+        "packed"
+      ],
       "scaling_policy": "linear"
     },
     {
@@ -103,7 +116,9 @@
         "unit": "oz",
         "unit_system": "imperial"
       },
-      "preparation": ["drained"],
+      "preparation": [
+        "drained"
+      ],
       "scaling_policy": "linear",
       "substitutions": [
         {
@@ -122,7 +137,9 @@
         "unit": "whole",
         "unit_system": "count"
       },
-      "preparation": ["halved"],
+      "preparation": [
+        "halved"
+      ],
       "scaling_policy": "discrete_round"
     },
     {
@@ -354,7 +371,7 @@
       "id": "st_prep_pan",
       "order": 1,
       "phase": "mise_en_place",
-      "instruction": "Preheat oven to 350°F (175°C) and generously grease a 12-cup standard muffin tin with butter or baking spray.",
+      "instruction": "Preheat oven to 350\u00b0F (175\u00b0C) and generously grease a 12-cup standard muffin tin with butter or baking spray.",
       "actions": [
         {
           "verb": "preheat",
@@ -379,7 +396,9 @@
       "id": "st_layer_topping",
       "order": 2,
       "phase": "prep",
-      "depends_on": ["st_prep_pan"],
+      "depends_on": [
+        "st_prep_pan"
+      ],
       "instruction": "Divide melted butter evenly among the 12 cups, top each with about 2 tsp brown sugar, half a cherry (cut side up), and a spoonful of drained pineapple.",
       "actions": [
         {
@@ -441,7 +460,10 @@
       "id": "st_combine_batter",
       "order": 5,
       "phase": "prep",
-      "depends_on": ["st_mix_dry", "st_cream_butter"],
+      "depends_on": [
+        "st_mix_dry",
+        "st_cream_butter"
+      ],
       "instruction": "Alternate adding the dry ingredients and reserved pineapple juice to the butter mixture, mixing just until smooth.",
       "actions": [
         {
@@ -466,7 +488,10 @@
       "id": "st_bake",
       "order": 6,
       "phase": "cook",
-      "depends_on": ["st_layer_topping", "st_combine_batter"],
+      "depends_on": [
+        "st_layer_topping",
+        "st_combine_batter"
+      ],
       "instruction": "Spoon batter evenly over the pineapple layer until cups are about 3/4 full and bake 20 to 24 minutes until a toothpick comes out clean.",
       "actions": [
         {
@@ -500,7 +525,9 @@
       "id": "st_invert",
       "order": 7,
       "phase": "finish",
-      "depends_on": ["st_bake"],
+      "depends_on": [
+        "st_bake"
+      ],
       "instruction": "Cool in the pan for 5 minutes, run a thin knife around each edge, and invert onto a wire rack or serving platter.",
       "actions": [
         {

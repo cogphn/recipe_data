@@ -1,6 +1,6 @@
 {
   "id": "7b9a4c2e-5f1d-4a8b-9c3e-2d6f8a1b4c7e",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Roasted Harvest Ground Turkey Bowl",
   "description": "A sheet-pan and skillet harvest bowl of roasted sweet potatoes and Brussels sprouts with browned ground turkey, topped with diced cucumber, avocado, sour cream, parsley, and a balsamic glaze drizzle.",
   "notes": "The turkey crumbles look dry-seared rather than saucy in the photo; drain excess liquid if using higher-fat turkey. Lightly salting or briefly squeezing watery cucumber helps keep the bowl from pooling.",
@@ -20,8 +20,8 @@
   "timing": {
     "prep_duration": "PT15M",
     "cook_duration": "PT35M",
-    "total_duration": "PT45M",
-    "active_minutes": 20,
+    "total_duration": "PT50M",
+    "active_minutes": 25,
     "passive_minutes": 25
   },
   "equipment": [
@@ -104,6 +104,20 @@
       "raw_text": "1 tbsp olive oil (for searing turkey)",
       "quantity": { "value": 1, "unit": "tbsp", "unit_system": "imperial" },
       "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_turkey_salt",
+      "name": "Kosher salt",
+      "raw_text": "1/2 tsp kosher salt (for turkey)",
+      "quantity": { "value": 0.5, "unit": "tsp", "unit_system": "imperial" },
+      "scaling_policy": "to_taste"
+    },
+    {
+      "id": "ing_turkey_pepper",
+      "name": "Black pepper",
+      "raw_text": "1/4 tsp black pepper (for turkey)",
+      "quantity": { "value": 0.25, "unit": "tsp", "unit_system": "imperial" },
+      "scaling_policy": "to_taste"
     },
     {
       "id": "ing_garlic",
@@ -202,6 +216,8 @@
       "inputs": [
         { "ref_type": "ingredient", "ref_id": "ing_turkey_oil", "portion_fraction": 1 },
         { "ref_type": "ingredient", "ref_id": "ing_ground_turkey", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_turkey_salt", "portion_fraction": 1 },
+        { "ref_type": "ingredient", "ref_id": "ing_turkey_pepper", "portion_fraction": 1 },
         { "ref_type": "ingredient", "ref_id": "ing_garlic", "portion_fraction": 1 },
         { "ref_type": "ingredient", "ref_id": "ing_oregano", "portion_fraction": 1 },
         { "ref_type": "ingredient", "ref_id": "ing_turkey_paprika", "portion_fraction": 1 },
@@ -238,14 +254,39 @@
           "equipment_id": "eq_oven",
           "temperature": { "value": 425, "unit": "F" }
         }
-      ]
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 600,
+        "mode": "passive",
+        "timer_label": "Preheat oven"
+      }
+    },
+    {
+      "id": "st_prep_veg",
+      "order": 2,
+      "phase": "prep",
+      "parallel_group": "prep",
+      "instruction": "Peel and cut the sweet potato into 1/2- to 3/4-inch cubes. Trim and halve the Brussels sprouts.",
+      "actions": [
+        { "verb": "peel" },
+        { "verb": "cube" },
+        { "verb": "trim" },
+        { "verb": "halve" }
+      ],
+      "duration": {
+        "min_seconds": 300,
+        "max_seconds": 480,
+        "mode": "active",
+        "timer_label": "Prep roasting vegetables"
+      }
     },
     {
       "id": "st_roast_veg",
-      "order": 2,
+      "order": 3,
       "phase": "cook",
       "parallel_group": "main_cook",
-      "depends_on": ["st_preheat"],
+      "depends_on": ["st_preheat", "st_prep_veg"],
       "instruction": "Toss cubed sweet potatoes and halved Brussels sprouts with oil, salt, pepper, and smoked paprika on a sheet pan, cut-side down where possible. Roast for 25–35 minutes, flipping once, until tender and charred.",
       "actions": [
         { "verb": "toss", "equipment_id": "eq_sheet_pan", "combination_id": "comb_roast_veg" },
@@ -268,11 +309,10 @@
     },
     {
       "id": "st_cook_turkey",
-      "order": 3,
+      "order": 4,
       "phase": "cook",
       "parallel_group": "main_cook",
-      "depends_on": ["st_preheat"],
-      "instruction": "Heat oil in a large skillet over medium-high heat, crumble in the ground turkey for browned edges, then stir in garlic, oregano, paprika, and chili flakes until cooked through to 165°F (74°C).",
+      "instruction": "Heat oil in a large skillet over medium-high heat. Crumble in the ground turkey with salt and pepper and sear in batches if needed for browned edges, draining any excess liquid. Reduce heat to medium, then stir in minced garlic, oregano, smoked paprika, and optional chili flakes during the last 1–2 minutes until fragrant and cooked through to 165°F (74°C).",
       "actions": [
         {
           "verb": "sear",
@@ -280,11 +320,12 @@
           "combination_id": "comb_cook_turkey",
           "temperature": { "heat_level": "medium_high" }
         },
+        { "verb": "drain", "equipment_id": "eq_skillet" },
         { "verb": "check_temperature", "equipment_id": "eq_skillet" }
       ],
       "duration": {
-        "min_seconds": 480,
-        "max_seconds": 720,
+        "min_seconds": 540,
+        "max_seconds": 840,
         "mode": "active",
         "timer_label": "Brown ground turkey"
       },
@@ -295,24 +336,24 @@
     },
     {
       "id": "st_prep_toppings",
-      "order": 4,
+      "order": 5,
       "phase": "prep",
-      "parallel_group": "main_cook",
+      "parallel_group": "prep",
       "instruction": "Dice the cucumber and avocado into roughly 1/2-inch cubes and finely chop the parsley.",
       "actions": [
         { "verb": "dice" },
         { "verb": "chop" }
       ],
       "duration": {
-        "min_seconds": 300,
-        "max_seconds": 600,
+        "min_seconds": 180,
+        "max_seconds": 300,
         "mode": "active",
         "timer_label": "Prep toppings"
       }
     },
     {
       "id": "st_assemble",
-      "order": 5,
+      "order": 6,
       "phase": "plate",
       "depends_on": ["st_roast_veg", "st_cook_turkey", "st_prep_toppings"],
       "instruction": "Divide roasted vegetables and browned turkey into bowls, top with diced cucumber, avocado, dollops of sour cream, chopped parsley, and a drizzle of balsamic glaze.",
@@ -321,7 +362,13 @@
         { "verb": "garnish", "equipment_id": "eq_bowls" },
         { "verb": "drizzle", "equipment_id": "eq_bowls" },
         { "verb": "serve", "equipment_id": "eq_bowls" }
-      ]
+      ],
+      "duration": {
+        "min_seconds": 120,
+        "max_seconds": 180,
+        "mode": "active",
+        "timer_label": "Assemble bowls"
+      }
     }
   ]
 }

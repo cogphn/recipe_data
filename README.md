@@ -1,6 +1,6 @@
 # Recipe Data
 
-A research project which attempts to answer the question: "Can Recipes be documented online without ads and the author's life story?" 
+A research project which attempts to answer the question: "Can recipes be documented online without ads and the author's life story?" 
 
 
 This repo contains structured, machine-readable recipes (JSON, schema v1.2 / v1.3) plus a single-file

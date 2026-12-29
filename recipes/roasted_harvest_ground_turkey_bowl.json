@@ -270,9 +270,8 @@
       "instruction": "Peel and cut the sweet potato into 1/2- to 3/4-inch cubes. Trim and halve the Brussels sprouts.",
       "actions": [
         { "verb": "peel" },
-        { "verb": "cube" },
-        { "verb": "trim" },
-        { "verb": "halve" }
+        { "verb": "dice" },
+        { "verb": "slice" }
       ],
       "duration": {
         "min_seconds": 300,

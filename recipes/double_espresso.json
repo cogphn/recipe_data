@@ -1,0 +1,273 @@
+{
+  "id": "a3f1c8e2-4b7d-4e9a-9c2f-1d5e8a3b6c40",
+  "version": "1.0.0",
+  "title": "Classic Double Espresso",
+  "description": "A balanced 1:2 ratio double shot of espresso extracted at 9 bars with rich crema and syrupy body.",
+  "notes": "Dial in grind size so that 18 g of coffee yields 36 g of liquid espresso in 25 to 30 seconds. Adjust finer if the shot runs too fast (sour/watery) or coarser if it runs too slow (bitter/astringent).",
+  "storage": "Best consumed immediately; crema dissipates within 1 to 2 minutes.",
+  "allergens": [],
+  "classification": {
+    "cuisines": ["Italian"],
+    "courses": ["beverage"],
+    "dietary_tags": ["vegan", "gluten_free", "dairy_free"],
+    "difficulty": "medium"
+  },
+  "yield": {
+    "quantity": 1,
+    "unit": "serving",
+    "unit_system": "metric",
+    "serving_weight_grams": 36,
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT3M",
+    "cook_duration": "PT30S",
+    "total_duration": "PT3M30S",
+    "active_minutes": 3.5,
+    "passive_minutes": 0
+  },
+  "equipment": [
+    {
+      "id": "eq_espresso_machine",
+      "name": "Espresso machine (9-bar capable)",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_grinder",
+      "name": "Burr coffee grinder",
+      "category": "appliance"
+    },
+    {
+      "id": "eq_portafilter",
+      "name": "Portafilter with double basket",
+      "category": "tool",
+      "capacity_count": 1
+    },
+    {
+      "id": "eq_tamper",
+      "name": "Calibrated espresso tamper",
+      "category": "tool"
+    },
+    {
+      "id": "eq_scale",
+      "name": "Digital coffee scale with timer (0.1 g resolution)",
+      "category": "tool"
+    },
+    {
+      "id": "eq_cup",
+      "name": "Preheated ceramic demitasse cup",
+      "category": "vessel",
+      "capacity_ml": 90
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_coffee_beans",
+      "name": "Freshly roasted whole coffee beans",
+      "raw_text": "18 g freshly roasted whole coffee beans (medium to medium-dark espresso roast)",
+      "quantity": {
+        "value": 18,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": ["finely ground"],
+      "state": "room_temperature",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_water",
+      "name": "Filtered water",
+      "raw_text": "36 g filtered water (at 93°C / 200°F for extraction yield)",
+      "quantity": {
+        "value": 36,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "state": "heated",
+      "scaling_policy": "linear",
+      "substitutions": [
+        {
+          "name": "Bottled soft spring water",
+          "ratio": 1.0,
+          "notes": "Use water with low mineral hardness (50–100 ppm TDS) to prevent scale and balance acidity."
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_extraction",
+      "step_id": "st_extract",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_cup",
+      "method": "steep",
+      "medium": {
+        "type": "water",
+        "medium_ingredient_ref": "ing_water",
+        "temperature": {
+          "value": 93,
+          "unit": "C"
+        }
+      },
+      "addition_style": "slow_stream",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_coffee_beans",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_water",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "double espresso shot",
+      "notes": "Forced percolation at 9 bars producing 36 g of liquid yield."
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_preheat",
+      "order": 1,
+      "phase": "mise_en_place",
+      "instruction": "Turn on the espresso machine and allow the boiler, group head, portafilter, and demitasse cup to preheat to 93°C (200°F).",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_espresso_machine",
+          "temperature": {
+            "value": 93,
+            "unit": "C"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 90,
+        "mode": "passive",
+        "timer_label": "Preheat check"
+      },
+      "sensory_cues": [
+        {
+          "sense": "temperature",
+          "description": "The portafilter metal and demitasse cup feel thoroughly warm to the touch."
+        }
+      ]
+    },
+    {
+      "id": "st_weigh_grind",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": ["st_preheat"],
+      "instruction": "Weigh 18 g of whole coffee beans, grind them finely for espresso directly into the dry, preheated portafilter basket, and tap gently to distribute the grounds evenly.",
+      "actions": [
+        {
+          "verb": "weigh",
+          "equipment_id": "eq_scale"
+        }
+      ],
+      "duration": {
+        "min_seconds": 30,
+        "max_seconds": 45,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "Grounds feel slightly finer than table salt and clump lightly when pinched."
+        },
+        {
+          "sense": "aroma",
+          "description": "Freshly ground beans release an intense roasted aroma."
+        }
+      ]
+    },
+    {
+      "id": "st_tamp",
+      "order": 3,
+      "phase": "prep",
+      "depends_on": ["st_weigh_grind"],
+      "instruction": "Level the coffee bed and tamp firmly and evenly using the calibrated tamper so the puck sits flat with no gaps around the rim.",
+      "actions": [
+        {
+          "verb": "measure",
+          "equipment_id": "eq_tamper"
+        }
+      ],
+      "duration": {
+        "min_seconds": 15,
+        "max_seconds": 25,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "The compressed coffee puck has a smooth, level, polished surface."
+        }
+      ]
+    },
+    {
+      "id": "st_extract",
+      "order": 4,
+      "phase": "cook",
+      "depends_on": ["st_tamp"],
+      "instruction": "Lock the portafilter into the group head, place the preheated demitasse cup on the scale beneath the spouts, tare the scale, and start the extraction. Stop the pump when the scale reaches 36 g.",
+      "actions": [
+        {
+          "verb": "steep",
+          "equipment_id": "eq_espresso_machine",
+          "combination_id": "comb_extraction",
+          "temperature": {
+            "value": 93,
+            "unit": "C"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 25,
+        "max_seconds": 30,
+        "mode": "active",
+        "timer_label": "Espresso extraction"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Streams emerge dark brown after a few seconds, then flow like warm honey with hazelnut-colored tiger-striping crema."
+        },
+        {
+          "sense": "sound",
+          "description": "Steady, quiet hum from the pump without loud hissing or sputtering."
+        }
+      ]
+    },
+    {
+      "id": "st_serve",
+      "order": 5,
+      "phase": "plate",
+      "depends_on": ["st_extract"],
+      "instruction": "Gently swirl the cup or stir lightly with a spoon to integrate the crema and layered liquid, then serve immediately.",
+      "actions": [
+        {
+          "verb": "stir",
+          "equipment_id": "eq_cup"
+        },
+        {
+          "verb": "serve",
+          "equipment_id": "eq_cup"
+        }
+      ],
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 10,
+        "mode": "active"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "A uniform, velvety reddish-brown crema coats the surface."
+        }
+      ]
+    }
+  ]
+}

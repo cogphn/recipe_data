@@ -1,7 +1,6 @@
-```json
 {
   "id": "8f4b2c1a-7d3e-4a9b-9c2f-1e6d5a4b3c2d",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "title": "Two-Ingredient Banana Pancakes with Cinnamon",
   "description": "A simple, flourless banana pancake recipe made with two eggs, two large bananas (about 194 g each), and a dash of cinnamon powder, cooked in a skillet greased with olive oil.",
   "notes": "Because these banana pancakes lack flour and leaveners, they are delicate and thinner than classic diner pancakes. Keep them smaller (about 7-10 cm across) for easier flipping.",
@@ -31,10 +30,10 @@
   },
   "timing": {
     "prep_duration": "PT5M",
-    "cook_duration": "PT10M",
-    "total_duration": "PT15M",
+    "cook_duration": "PT13M",
+    "total_duration": "PT18M",
     "active_minutes": 15,
-    "passive_minutes": 0
+    "passive_minutes": 3
   },
   "equipment": [
     {
@@ -158,11 +157,6 @@
         {
           "ref_type": "combination_output",
           "ref_id": "comb_batter",
-          "portion_fraction": 1
-        },
-        {
-          "ref_type": "ingredient",
-          "ref_id": "ing_olive_oil",
           "portion_fraction": 1
         }
       ],
@@ -316,4 +310,3 @@
     }
   ]
 }
-```

@@ -1,0 +1,319 @@
+```json
+{
+  "id": "8f4b2c1a-7d3e-4a9b-9c2f-1e6d5a4b3c2d",
+  "version": "1.2.0",
+  "title": "Two-Ingredient Banana Pancakes with Cinnamon",
+  "description": "A simple, flourless banana pancake recipe made with two eggs, two large bananas (about 194 g each), and a dash of cinnamon powder, cooked in a skillet greased with olive oil.",
+  "notes": "Because these banana pancakes lack flour and leaveners, they are delicate and thinner than classic diner pancakes. Keep them smaller (about 7-10 cm across) for easier flipping.",
+  "storage": "Refrigerate leftovers in an airtight container for up to 3 days, or freeze in a single layer with parchment between pancakes for up to 2 months. Reheat in a dry skillet over medium-low heat.",
+  "allergens": [
+    "eggs"
+  ],
+  "classification": {
+    "cuisines": [
+      "American"
+    ],
+    "courses": [
+      "breakfast"
+    ],
+    "dietary_tags": [
+      "gluten-free",
+      "flourless",
+      "vegetarian"
+    ],
+    "difficulty": "easy"
+  },
+  "yield": {
+    "quantity": 2,
+    "unit": "servings",
+    "unit_system": "metric",
+    "scalable": true
+  },
+  "timing": {
+    "prep_duration": "PT5M",
+    "cook_duration": "PT10M",
+    "total_duration": "PT15M",
+    "active_minutes": 15,
+    "passive_minutes": 0
+  },
+  "equipment": [
+    {
+      "id": "eq_mixing_bowl",
+      "name": "Mixing bowl",
+      "category": "vessel"
+    },
+    {
+      "id": "eq_fork",
+      "name": "Fork",
+      "category": "tool"
+    },
+    {
+      "id": "eq_skillet",
+      "name": "Non-stick skillet",
+      "category": "vessel",
+      "capacity_ml": 2500
+    },
+    {
+      "id": "eq_spatula",
+      "name": "Thin turner spatula",
+      "category": "tool"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_bananas",
+      "name": "Bananas",
+      "raw_text": "2 bananas (about 194 g each, 388 g total)",
+      "quantity": {
+        "value": 388,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "preparation": [
+        "peeled",
+        "mashed"
+      ],
+      "state": "room_temperature",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_eggs",
+      "name": "Eggs",
+      "raw_text": "2 large eggs",
+      "quantity": {
+        "value": 2,
+        "unit": "unit",
+        "unit_system": "count"
+      },
+      "state": "room_temperature",
+      "scaling_policy": "linear"
+    },
+    {
+      "id": "ing_cinnamon",
+      "name": "Cinnamon powder",
+      "raw_text": "a dash of cinnamon powder",
+      "quantity": {
+        "value": 1,
+        "unit": "dash",
+        "unit_system": "custom"
+      },
+      "scaling_policy": "to_taste"
+    },
+    {
+      "id": "ing_olive_oil",
+      "name": "Olive oil",
+      "raw_text": "olive oil for greasing the pan prior to frying",
+      "quantity": {
+        "min_value": 5,
+        "max_value": 15,
+        "unit": "g",
+        "unit_system": "metric"
+      },
+      "scaling_policy": "to_taste"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb_batter",
+      "step_id": "st_whisk_batter",
+      "timing_relation": "at_start",
+      "target_equipment_id": "eq_mixing_bowl",
+      "method": "whisk",
+      "addition_style": "all_at_once",
+      "inputs": [
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_bananas",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_eggs",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_cinnamon",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "batter",
+      "notes": "Mash bananas thoroughly before whisking in the eggs and cinnamon powder so the batter is smooth."
+    },
+    {
+      "id": "comb_cook_pancakes",
+      "step_id": "st_cook_pancakes",
+      "timing_relation": "during",
+      "target_equipment_id": "eq_skillet",
+      "method": "shallow_fry",
+      "medium": {
+        "type": "oil",
+        "medium_ingredient_ref": "ing_olive_oil",
+        "temperature": {
+          "heat_level": "medium_low"
+        }
+      },
+      "addition_style": "in_batches",
+      "inputs": [
+        {
+          "ref_type": "combination_output",
+          "ref_id": "comb_batter",
+          "portion_fraction": 1
+        },
+        {
+          "ref_type": "ingredient",
+          "ref_id": "ing_olive_oil",
+          "portion_fraction": 1
+        }
+      ],
+      "output_label": "banana pancakes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "st_mash_bananas",
+      "order": 1,
+      "phase": "prep",
+      "instruction": "Peel the two bananas (about 194 g each) and mash them in a mixing bowl with a fork until mostly smooth.",
+      "actions": [
+        {
+          "verb": "peel"
+        },
+        {
+          "verb": "mix",
+          "equipment_id": "eq_mixing_bowl"
+        }
+      ],
+      "duration": {
+        "min_seconds": 90,
+        "max_seconds": 150,
+        "mode": "active",
+        "timer_label": "Mash bananas"
+      },
+      "sensory_cues": [
+        {
+          "sense": "texture",
+          "description": "Few large lumps remain; banana is soft and pulpy."
+        }
+      ]
+    },
+    {
+      "id": "st_whisk_batter",
+      "order": 2,
+      "phase": "prep",
+      "depends_on": [
+        "st_mash_bananas"
+      ],
+      "instruction": "Crack the two eggs into the bowl, add a dash of cinnamon powder, and whisk until fully combined into a loose batter.",
+      "actions": [
+        {
+          "verb": "whisk",
+          "equipment_id": "eq_mixing_bowl",
+          "combination_id": "comb_batter"
+        }
+      ],
+      "duration": {
+        "min_seconds": 60,
+        "max_seconds": 120,
+        "mode": "active",
+        "timer_label": "Whisk batter"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Uniform pale-yellow batter lightly speckled with cinnamon and no streaks of egg white."
+        }
+      ]
+    },
+    {
+      "id": "st_preheat_skillet",
+      "order": 3,
+      "phase": "mise_en_place",
+      "parallel_group": "heat_prep",
+      "instruction": "Preheat a non-stick skillet over medium-low heat and add a thin layer of olive oil prior to frying.",
+      "actions": [
+        {
+          "verb": "preheat",
+          "equipment_id": "eq_skillet",
+          "temperature": {
+            "heat_level": "medium_low"
+          }
+        },
+        {
+          "verb": "grease",
+          "equipment_id": "eq_skillet"
+        }
+      ],
+      "duration": {
+        "min_seconds": 90,
+        "max_seconds": 180,
+        "mode": "passive",
+        "timer_label": "Preheat skillet"
+      }
+    },
+    {
+      "id": "st_cook_pancakes",
+      "order": 4,
+      "phase": "cook",
+      "depends_on": [
+        "st_whisk_batter",
+        "st_preheat_skillet"
+      ],
+      "instruction": "Spoon small rounds of batter onto the oiled skillet, cook until set and golden underneath, flip gently with a thin spatula, and cook the second side until done.",
+      "actions": [
+        {
+          "verb": "portion",
+          "equipment_id": "eq_skillet"
+        },
+        {
+          "verb": "shallow_fry",
+          "equipment_id": "eq_skillet",
+          "combination_id": "comb_cook_pancakes",
+          "temperature": {
+            "heat_level": "medium_low"
+          }
+        }
+      ],
+      "duration": {
+        "min_seconds": 360,
+        "max_seconds": 600,
+        "mode": "attended_interval",
+        "timer_label": "Cook pancakes"
+      },
+      "sensory_cues": [
+        {
+          "sense": "visual",
+          "description": "Edges set and lightly browned; underside golden before flipping."
+        },
+        {
+          "sense": "aroma",
+          "description": "Sweet roasted banana and warm cinnamon scent."
+        }
+      ]
+    },
+    {
+      "id": "st_serve",
+      "order": 5,
+      "phase": "plate",
+      "depends_on": [
+        "st_cook_pancakes"
+      ],
+      "instruction": "Transfer the cooked pancakes to plates and serve warm.",
+      "actions": [
+        {
+          "verb": "plate"
+        },
+        {
+          "verb": "serve"
+        }
+      ],
+      "duration": {
+        "min_seconds": 30,
+        "max_seconds": 60,
+        "mode": "active",
+        "timer_label": "Plate and serve"
+      }
+    }
+  ]
+}
+```
